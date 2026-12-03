@@ -1,20 +1,26 @@
 ---
-// velocity-allow-hardcoded: the docs are about the theme and in English in every site language, like /components.
 /**
  * Docs view: one page of the docs, rendered by src/pages/docs/[...slug].astro.
  *
  * Astro Rocket: the same hero as every page (the page's group, title and
  * description), then one <Section> with the pages in their groups beside the
- * text (src/lib/docs.ts), the current one marked; on a phone that list is a
- * panel above the text that opens. Under the text, the previous and next
- * page. The text is indexed for search (data-pagefind-body).
+ * text (src/lib/docs.ts, groups from theme.config.mjs → docsGroups), the
+ * current one marked; on a phone that list is a panel above the text that
+ * opens. The page's table of contents (PostToc, "On this page") sits beside
+ * the text on a wide screen and above it on a narrower one, and each code
+ * block gets a copy button (the script below). Under the text, the previous
+ * and next page. The text is indexed for search (data-pagefind-body). The
+ * page's own words are under `docsPage` in the translations; the docs' text
+ * itself is English.
  */
 import { render } from 'astro:content';
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
+import PostToc from '@/components/fx/PostToc.astro';
 import { docGroups, getDocs, getDocUrl } from '@/lib/docs';
+import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
   id: string;
@@ -24,7 +30,8 @@ const { id } = Astro.props;
 const docs = await getDocs();
 const index = docs.findIndex((d) => d.id === id);
 const doc = docs[index];
-const { Content } = await render(doc);
+const { Content, headings } = await render(doc);
+const t = useTranslations(getLocale(Astro));
 const prev = docs[index - 1];
 const next = docs[index + 1];
 
@@ -33,17 +40,17 @@ const groups = docGroups
   .filter((g) => g.pages.length > 0);
 ---
 
-<LandingLayout title={`${doc.data.title} · Docs`} description={doc.data.description}>
-  <RocketHero icon="book-text" size="page" id="docs-title" badge={`Docs · ${doc.data.group}`} lines={[doc.data.title]} lead={doc.data.description} />
+<LandingLayout title={`${doc.data.title} · ${t('nav.docs')}`} description={doc.data.description}>
+  <RocketHero icon="book-text" size="page" id="docs-title" badge={`${t('nav.docs')} · ${doc.data.group}`} lines={[doc.data.title]} lead={doc.data.description} />
   <Section tone="secondary" aria-labelledby="docs-title" inner="">
   <div class="docs">
     <details class="docs-menu">
       <summary>
         <Icon name="book-open" size="sm" />
-        <span>All docs pages</span>
+        <span>{t('docsPage.allPages')}</span>
         <Icon name="chevron-down" size="sm" class="docs-menu__chev" />
       </summary>
-      <nav aria-label="Docs, all pages">
+      <nav aria-label={t('docsPage.allPagesNav')}>
         {
           groups.map((g) => (
             <div class="docs-nav__group">
@@ -64,7 +71,7 @@ const groups = docGroups
     </details>
 
     <aside class="docs-side">
-      <nav aria-label="Docs">
+      <nav aria-label={t('nav.docs')}>
         {
           groups.map((g) => (
             <div class="docs-nav__group">
@@ -85,20 +92,25 @@ const groups = docGroups
     </aside>
 
     <article class="docs-main">
+      <div class="docs-toc-inline"><PostToc headings={headings} variant="inline" /></div>
 
       <div
         data-pagefind-body
+        data-docs-body
+        data-copy={t('docsPage.copy')}
+        data-copied={t('docsPage.copied')}
+        data-copy-label={t('docsPage.copyLabel')}
         class="docs-body prose prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300 max-w-none"
       >
         <Content />
       </div>
 
-      <nav class="docs-pager" aria-label="Previous and next page">
+      <nav class="docs-pager" aria-label={t('docsPage.pager')}>
         {
           prev ? (
             <a href={getDocUrl(prev)} class="docs-pager__link rk-glass" data-spot>
               <span class="docs-pager__dir">
-                <Icon name="arrow-left" size="sm" /> Previous
+                <Icon name="arrow-left" size="sm" /> {t('docsPage.previous')}
               </span>
               <span class="docs-pager__title">{prev.data.title}</span>
             </a>
@@ -110,7 +122,7 @@ const groups = docGroups
           next && (
             <a href={getDocUrl(next)} class="docs-pager__link docs-pager__link--next rk-glass" data-spot>
               <span class="docs-pager__dir">
-                Next <Icon name="arrow-right" size="sm" />
+                {t('docsPage.next')} <Icon name="arrow-right" size="sm" />
               </span>
               <span class="docs-pager__title">{next.data.title}</span>
             </a>
@@ -118,9 +130,66 @@ const groups = docGroups
         }
       </nav>
     </article>
+
+    <aside class="docs-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
   </div>
   </Section>
+
+  <!-- The copy button's icons, cloned by the script below into each code block. -->
+  <template id="docs-copy-icons">
+    <Icon name="copy" size="sm" class="docs-copy__icon" />
+    <Icon name="check" size="sm" class="docs-copy__done" />
+  </template>
 </LandingLayout>
+
+<script>
+  /* A copy button on each code block in the docs: it puts the block's text
+     on the clipboard and says so for two seconds. The words come from the
+     page (data-copy, data-copied, data-copy-label), so they follow the site's
+     language. Without the script, or without a clipboard, there's no button. */
+  function initDocsCopy() {
+    const body = document.querySelector<HTMLElement>('[data-docs-body]');
+    const icons = document.querySelector<HTMLTemplateElement>('#docs-copy-icons');
+    if (!body || !icons || !navigator.clipboard || body.dataset.copyReady) return;
+    body.dataset.copyReady = 'true';
+    const { copy = '', copied = '', copyLabel = '' } = body.dataset;
+
+    body.querySelectorAll('pre').forEach((pre) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'docs-code';
+      pre.replaceWith(wrap);
+      wrap.append(pre);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'docs-copy';
+      button.setAttribute('aria-label', copyLabel);
+      const text = document.createElement('span');
+      text.textContent = copy;
+      button.append(icons.content.cloneNode(true), text);
+      wrap.append(button);
+
+      let timer = 0;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText);
+        } catch {
+          return;
+        }
+        button.dataset.done = 'true';
+        text.textContent = copied;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          delete button.dataset.done;
+          text.textContent = copy;
+        }, 2000);
+      });
+    });
+  }
+
+  initDocsCopy();
+  document.addEventListener('astro:after-swap', initDocsCopy);
+</script>
 
 <style>
   .docs {
@@ -188,6 +257,78 @@ const groups = docGroups
   .docs-main {
     min-width: 0;
     max-width: 760px;
+  }
+
+  /* The table of contents: beside the text from 1200px, above it below. */
+  .docs-toc-aside {
+    align-self: stretch;
+  }
+  .docs-toc-inline {
+    display: none;
+  }
+  @media (min-width: 1200px) {
+    .docs {
+      grid-template-columns: 210px minmax(0, 1fr) 200px;
+      gap: 44px;
+    }
+  }
+  @media (max-width: 1199px) {
+    .docs-toc-aside {
+      display: none;
+    }
+    .docs-toc-inline {
+      display: block;
+      margin-bottom: 28px;
+    }
+  }
+
+  /* The copy button, top right on each code block (always dark, from
+     Shiki's github-dark-default). The script adds the wrapper and the button. */
+  .docs-body :global(.docs-code) {
+    position: relative;
+  }
+  .docs-body :global(.docs-code pre) {
+    padding-right: 96px;
+  }
+  /* On a phone the button sits above the code, so the lines keep the width. */
+  @media (max-width: 640px) {
+    .docs-body :global(.docs-code pre) {
+      padding-top: 48px;
+      padding-right: 16px;
+    }
+  }
+  .docs-body :global(.docs-copy) {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.08);
+    color: #e6edf3;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .docs-body :global(.docs-copy:hover) {
+    background: rgb(255 255 255 / 0.16);
+  }
+  .docs-body :global(.docs-copy:focus-visible) {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .docs-body :global(.docs-copy__done),
+  .docs-body :global(.docs-copy[data-done] .docs-copy__icon) {
+    display: none;
+  }
+  .docs-body :global(.docs-copy[data-done] .docs-copy__done) {
+    display: inline;
   }
 
   .docs-body :global(table) {

@@ -540,6 +540,16 @@ const fr: SiteStrings = {
     copied: 'Le lien a été copié.',
     shareOn: 'Partager sur {network}',
   },
+  docsPage: {
+    allPages: 'Toutes les pages de la documentation',
+    allPagesNav: 'Documentation, toutes les pages',
+    pager: 'Page précédente et suivante',
+    previous: 'Précédent',
+    next: 'Suivant',
+    copy: 'Copier',
+    copied: 'Copié',
+    copyLabel: 'Copier le code',
+  },
   blogPage: {
     readMore: 'Lire l\'article',
     description:

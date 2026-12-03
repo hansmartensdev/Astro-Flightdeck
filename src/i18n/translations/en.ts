@@ -580,6 +580,16 @@ const en = {
     copied: 'The link was copied.',
     shareOn: 'Share on {network}',
   },
+  docsPage: {
+    allPages: 'All docs pages',
+    allPagesNav: 'Docs, all pages',
+    pager: 'Previous and next page',
+    previous: 'Previous',
+    next: 'Next',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyLabel: 'Copy the code',
+  },
   blogPage: {
     readMore: 'Read the post',
     description: 'The Astro Flightdeck blog: practical guides to setting up, configuring, and building with the theme.',

@@ -6,6 +6,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defaultLocale } from '../i18n/locales.mjs';
+import { settings } from './theme.config.mjs';
 
 /**
  * The customer stories (theme.config.mjs → projects), at /customers/. One
@@ -81,8 +82,8 @@ const docs = defineCollection({
     title: z.string().max(80),
     /** One sentence under the title and for the meta description. */
     description: z.string().max(200),
-    /** The sidebar group it sits in. */
-    group: z.enum(['Start', 'Make it yours', 'Content', 'The theme']),
+    /** The sidebar group it sits in: one of `docsGroups` in theme.config.mjs. */
+    group: z.enum(settings.docsGroups),
     /** Lower comes first within its group. */
     order: z.number().default(0),
   }),
