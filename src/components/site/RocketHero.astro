@@ -32,8 +32,9 @@ interface Props {
   badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
-  /** The last line in a filled block of the site's colour, and the lines
-   *  before it a softer grey, as the key words on deployvelocity.com. */
+  /** The last line on a block of the hero's silver, its words in the
+   *  brand's 700, and the lines before it a softer grey, after the key words
+   *  on deployvelocity.com. The homepage uses it. */
   highlight?: boolean;
   /** The line under the heading. */
   lead?: string;
@@ -453,14 +454,19 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero__line {
     display: block;
+    /* No word left alone on a line of its own on a phone. */
+    text-wrap: balance;
   }
   .rk-word {
     display: inline-block;
   }
-  /* highlight: the lines before the last in a softer grey, and the last in
-     a filled block of the site's colour, its words in white. */
+  /* highlight: the lines before the last in a softer grey, and the last on
+     a block of the hero's silver (the light colour of its buttons), its words
+     in the brand's 700. The grey keeps at least 4.5:1 against the hero behind
+     it, and the 700 at least 4.7:1 against the block's darker foot, in blue
+     and violet. */
   .rk-hero__line--soft {
-    color: color-mix(in oklch, var(--color-foreground) 62%, transparent);
+    color: color-mix(in oklch, var(--color-foreground) 78%, transparent);
   }
   .rk-hero__line--mark {
     margin-top: 0.16em;
@@ -471,8 +477,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     display: inline;
     padding: 0 0.12em 0 0.1em;
     border-radius: 0.1em;
-    background: linear-gradient(to bottom, transparent 14%, var(--brand-600) 14%, var(--brand-600) 94%, transparent 94%);
-    color: #fff;
+    background: linear-gradient(to bottom, transparent 14%, oklch(94% 0.012 var(--rk-hue)) 14%, oklch(88% 0.016 var(--rk-hue)) 94%, transparent 94%);
+    color: var(--brand-700);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
