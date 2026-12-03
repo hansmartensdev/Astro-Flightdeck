@@ -563,9 +563,9 @@ const es: SiteStrings = {
     toc: 'En esta página',
     cta: {
       badge: 'Primeros pasos',
-      heading: '¿Listo para construir?',
-      lead: 'Clona Astro Flightdeck, elige un color y lanza tu próximo proyecto en minutos.',
-      button: 'Empezar',
+      heading: '¿Nuevo en Astro Flightdeck?',
+      lead: 'La primera guía instala el tema, lo ejecuta en tu ordenador y lo publica en línea.',
+      button: 'Leer la guía',
     },
     categories: {
       all: 'Todos',
@@ -666,6 +666,15 @@ const es: SiteStrings = {
     typePost: 'Artículo',
     typeProject: 'Historia',
     typePage: 'Página',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    description: 'La página que buscas no existe.',
+    heading: 'Parece que te has desviado del camino',
+    text: 'La página que buscas se ha movido, se ha eliminado o nunca existió.',
+    backHome: 'Volver al inicio',
+    browseBlog: 'Ver el blog',
+    quickLinks: 'Enlaces rápidos:',
   },
 };
 

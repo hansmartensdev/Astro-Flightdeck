@@ -1,5 +1,5 @@
 ---
-title: "The Animations"
+title: "The animations"
 description: "What moves in Astro Flightdeck, and how it stays calm for readers who ask for less motion."
 publishedAt: 2026-11-23
 author: "Hans Martens"
@@ -14,7 +14,7 @@ Astro Flightdeck keeps its pages calm: the backgrounds stand still, and there ar
 
 ## What moves
 
-Every animation uses one easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`: it starts fast and comes to rest without bouncing. The system comes from Astro Rocket, the theme Flightdeck is built on, in `src/components/fx/Motion.astro`.
+Every animation uses one easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`: it starts fast and comes to rest without bouncing. The system comes from Astro Rocket, the theme Astro Flightdeck is built on, in `src/components/fx/Motion.astro`.
 
 - **The hero.** The badge, the heading, the line under it and the buttons slide up 80px one after another, 90ms apart. The heading only rises and doesn't fade, so the page's largest text is there at once.
 - **The header.** It drops in from above, 150ms after the hero starts, when you arrive on the site. Moving between its pages, it stays where it is.
@@ -32,7 +32,7 @@ Rows of tags stay still. To mark a part of your own, add `data-reveal` (or `data
 
 ## Less motion
 
-When a reader's device asks for reduced motion, everything appears without moving, and the row of tools stands still, its words wrapped onto as many lines as they need. The page has the same content either way.
+When a reader's device asks for reduced motion, everything appears without moving. The page has the same content either way.
 
 ## Switching it off
 

@@ -53,7 +53,7 @@ interface Props {
   /** The ground when `gradient` isn't set: 'gradient' (the default), the
    *  same as the homepage's; 'band', the closing band's look (the site's
    *  deep colour with two glows and a grid of fine lines); or 'light', the
-   *  near-black ground with the moving light. */
+   *  near-black ground with its still glows. */
   ground?: 'gradient' | 'band' | 'light';
 }
 
@@ -158,14 +158,13 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     max-width: 76rem;
   }
   /* The hero's own ground, in both modes: dark in the theme colour,
-     reaching up behind the header, two glows that drift slowly upwards, and
+     reaching up behind the header, two still glows and
      the dots. */
   .rk-hero {
     isolation: isolate;
   }
   .rk-hero::before,
-  .rk-hero::after,
-  .rk-hero__light {
+  .rk-hero::after {
     content: '';
     position: absolute;
     inset: -100px 0 0;
@@ -181,17 +180,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     pointer-events: none;
     box-shadow: 0 18px 40px -24px color-mix(in oklch, var(--brand-500) 70%, transparent);
   }
-  /* A canvas is a replaced element: give it the box outright. */
-  .rk-hero__light {
-    top: -100px;
-    left: 0;
-    width: 100%;
-    height: calc(100% + 100px);
-  }
   /* The hero's still ground, after deployvelocity.com's: near-black, with
-     one wide, soft diagonal band of the site's colour. The canvas draws the
-     moving light over it; without a graphics chip (and in Lighthouse) this
-     is the light, and it doesn't move. */
+     one wide, soft diagonal band of the site's colour. It's still: nothing
+     moves behind the hero. */
   .rk-hero::before {
     background:
       linear-gradient(

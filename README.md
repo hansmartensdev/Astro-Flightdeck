@@ -23,7 +23,7 @@ Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/As
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
 - **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
 - **Search** with Pagefind, with filters for posts, customer stories and pages.
-- **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per address.
+- **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per IP address.
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
 - **70 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
@@ -97,7 +97,7 @@ The contact form and the newsletter send through [Resend](https://resend.com). S
 | Variable | |
 |---|---|
 | `RESEND_API_KEY` | Your Resend key |
-| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend |
+| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend; without it, `email` in `site.config.ts` |
 | `RESEND_SEGMENT_ID` | Optional: the segment confirmed subscribers go into |
 
 Contact messages go to `email` in `site.config.ts`. The newsletter is double opt-in: a signup gets an email with a link to `/newsletter/`, and the address goes into Resend's contacts only after the click.

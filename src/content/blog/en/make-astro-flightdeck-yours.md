@@ -1,5 +1,5 @@
 ---
-title: "Make Astro Flightdeck Yours"
+title: "Make Astro Flightdeck yours"
 description: "Your product's name, your text and your logo: the files that turn the demo into your website."
 publishedAt: 2026-11-26
 author: "Hans Martens"
@@ -26,9 +26,9 @@ The name is the logo in the header and the footer, the favicon, the page titles 
 
 ## Your text: translations/en.ts
 
-Every other line on the site is in `src/i18n/translations/en.ts`, grouped by page and section in the order they appear. A comment above each group says where it shows.
+Almost every other line on the site is in `src/i18n/translations/en.ts` (the privacy page's text is in `src/i18n/privacy/en.astro`), grouped by page and section in the order they appear. A comment above each group says where it shows.
 
-Lists grow and shrink with what you put in them. Take a feature, a plan, a quote or a question out of its list, and the section closes up without a gap.
+Lists take their length from what you put in them. Take a quote or a question out of its list, and the section closes up without a gap. The features are six cards, each with its own picture in its place, so change their words rather than their number.
 
 The homepage's heading is `home.hero.line1` and `home.hero.line2`. The plans, their prices and what each includes are under `plans`, and the table on the pricing page under `pricingPage.compare`. The prices are examples: put in your own.
 
@@ -40,7 +40,7 @@ To use your own logo instead, set `letter: false` under `branding.logo` in `site
 
 ## The demo bar
 
-The bar above the header says the site is a demo of Astro Flightdeck. Switch it off in `src/config/theme.config.mjs`:
+The bar above the header carries the demo's news: the made-up product's 2.0 and a link to the docs. Switch it off in `src/config/theme.config.mjs`:
 
 ```js
 announcement: {
@@ -49,4 +49,4 @@ announcement: {
 
 ## Your posts
 
-The posts are in `src/content/blog/en/`. Projects, off in the demo, are in `src/content/projects/en/`; `projects: true` in `theme.config.mjs` turns them on. [Writing Posts and Adding Projects](/blog/writing-posts-and-adding-projects/) explains their fields.
+The posts are in `src/content/blog/en/`. The customer stories at `/customers/` are in `src/content/projects/en/`; `projects: false` in `theme.config.mjs` turns them off. [Writing posts and adding projects](/blog/writing-posts-and-adding-projects/) explains their fields.

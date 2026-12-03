@@ -30,6 +30,8 @@ The first version of Astro Flightdeck, a theme for a software product, made from
 - Geist for text and headings and Geist Mono for code, in place of Astro Rocket's Manrope, Outfit and JetBrains Mono; the share images and the favicon's letter use Geist too.
 - The homepage's hero has the grid of fine lines too, like every other page.
 - The docs describe Astro Flightdeck.
+- A post's share bar is a rail beside the text from 1280px wide; on smaller screens it appears once the post's title and author have scrolled away, so it never covers them.
+- Post titles, the blog's closing band and the 404 page's buttons are in sentence case.
 
 ### Removed
 

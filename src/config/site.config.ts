@@ -77,7 +77,8 @@ const siteConfig: SiteConfig = {
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
   author: 'Hans Martens',
-  // The demo's fictive contact address; replace it with your own
+  // Where contact messages go, shown on the contact and privacy pages: the
+  // demo's runs on Hans's own address. Replace it with your own
   email: 'hello@hansmartens.dev',
   // Your profiles (GitHub, LinkedIn, …): used for schema.org sameAs and the contact page
   socialLinks: ['https://github.com/hansmartensdev', 'https://www.linkedin.com/in/hansmartensdev/'],

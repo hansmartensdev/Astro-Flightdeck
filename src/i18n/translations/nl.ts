@@ -604,9 +604,9 @@ const nl: SiteStrings & UIStrings = {
     toc: 'Op deze pagina',
     cta: {
       badge: 'Aan de slag',
-      heading: 'Klaar om te bouwen?',
-      lead: 'Kloon Astro Flightdeck, kies een kleur en lanceer je volgende project in minuten.',
-      button: 'Aan de slag',
+      heading: 'Begin je met Astro Flightdeck?',
+      lead: 'De eerste gids installeert het thema, draait het op je computer en zet het online.',
+      button: 'Lees de gids',
     },
     categories: {
       all: 'Alle',

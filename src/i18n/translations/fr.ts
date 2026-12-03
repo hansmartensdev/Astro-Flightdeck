@@ -565,9 +565,9 @@ const fr: SiteStrings = {
     toc: 'Sur cette page',
     cta: {
       badge: 'Démarrer',
-      heading: 'Prêt à construire ?',
-      lead: 'Clonez Astro Flightdeck, choisissez une couleur et lancez votre prochain projet en quelques minutes.',
-      button: 'Commencer',
+      heading: 'Nouveau sur Astro Flightdeck ?',
+      lead: 'Le premier guide installe le thème, le lance sur votre ordinateur et le met en ligne.',
+      button: 'Lire le guide',
     },
     categories: {
       all: 'Tous',
@@ -668,6 +668,15 @@ const fr: SiteStrings = {
     typePost: 'Article',
     typeProject: 'Histoire',
     typePage: 'Page',
+  },
+  notFound: {
+    title: 'Page introuvable',
+    description: "La page que vous cherchez n'existe pas.",
+    heading: 'On dirait que vous vous êtes égaré',
+    text: "La page que vous cherchez a été déplacée, supprimée ou n'a jamais existé.",
+    backHome: "Retour à l'accueil",
+    browseBlog: 'Parcourir le blog',
+    quickLinks: 'Liens rapides :',
   },
 };
 

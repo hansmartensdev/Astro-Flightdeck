@@ -151,6 +151,16 @@ const C = 2 * Math.PI * R;
     border-radius: 2px;
     background: var(--brand-500);
   }
+  /* On a phone, 90 bars are hairlines: show the last 45 days, still with
+     the outage and the slow day. */
+  @media (max-width: 639px) {
+    .fd-uptime {
+      gap: 2px;
+    }
+    .fd-uptime span:nth-child(-n + 45) {
+      display: none;
+    }
+  }
   .fd-uptime .is-down {
     background: var(--color-error, oklch(0.63 0.2 25));
   }
