@@ -19,7 +19,7 @@ order: 1
 
 ## The menu
 
-The menu is `navItems` in `src/config/nav.config.ts`: Features, Pricing, Docs and Blog. Each item has a label (a key in the translations, such as `nav.blog`), a route or an `href`, and an `order`. Features is an `href`, `/#features`, the features section of the homepage. `icon` is the Lucide icon the item gets in the phone menu. Docs is there while `docs` is on in the settings, and Projects joins the menu when `projects` is on.
+The menu is `navItems` in `src/config/nav.config.ts`: Features, Pricing, Docs, Customers and Blog. Each item has a label (a key in the translations, such as `nav.blog`), a route or an `href`, and an `order`. Features is an `href`, `/#features`, the features section of the homepage. `icon` is the Lucide icon the item gets in the phone menu. Docs is there while `docs` is on in the settings, and Customers while `projects` is on.
 
 There's no Home in the header's menu: the logo leads home. About and Contact aren't in it either; they're in the footer and the phone menu.
 
@@ -33,7 +33,7 @@ Below 1024px the menu opens as a panel (`src/components/site/MobileMenu.astro`):
 
 The footer is `src/components/site/SiteFooter.astro`. It has the logo with a line about the product under it (`home.footerTagline` in the translations), your profiles, and the groups of links:
 
-- Product: Features and Pricing, and Projects when they're on;
+- Product: Features, Pricing and Customers;
 - More: About, Blog and Contact;
 - The theme: the docs, the components page, the theme on GitHub and its licence.
 

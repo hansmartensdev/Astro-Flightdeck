@@ -12,7 +12,7 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 | Homepage | `HomeView.astro` | `home`, and the words in the feature cards' pictures under `bento` |
 | Pricing | `PricingView.astro` | `pricingPage`, and the plans under `plans` |
 | Blog | `BlogIndexView.astro`, and the post page in `src/layouts/BlogLayout.astro` | `blogPage` |
-| Projects, when they're on | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
+| Customer stories | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
 | About: the product's story | `AboutView.astro` | `about` |
 | Contact: the form and the ways to reach the team | `ContactView.astro` | `contact` |
 | Privacy | `PrivacyView.astro` | `privacy`, and the text in `src/i18n/privacy/<language>.astro` |
@@ -39,7 +39,7 @@ The parts these two pages share are in `src/components/saas/`:
 
 The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
-The closing band at the foot of the other pages takes its words from `closingContact`; the blog, its posts and the projects pass their own.
+The closing band at the foot of the other pages takes its words from `closingContact`; the blog, its posts and the customer stories pass their own.
 
 ## How a page is built
 

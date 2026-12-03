@@ -9,7 +9,7 @@ A site has one language: `language` in `src/config/theme.config.mjs`, `'en'`, `'
 
 The words are in `src/i18n/translations/<language>.ts`, grouped by page, including the plans and their prices, and the privacy page's text is in `src/i18n/privacy/<language>.astro`. A new word goes into all four files.
 
-Posts and projects are read from the folder for the language: `src/content/blog/<language>/` and `src/content/projects/<language>/`. The demo's posts and projects are in English only, so a site in another language starts with an empty blog, and an empty projects page when projects are on.
+Posts and projects are read from the folder for the language: `src/content/blog/<language>/` and `src/content/projects/<language>/`. The demo's posts and customer stories are in English only, so a site in another language starts with an empty blog and an empty customers page.
 
 The pages keep their English addresses (`/pricing/`, `/about/`) in every language.
 

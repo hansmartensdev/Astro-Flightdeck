@@ -37,11 +37,11 @@ export const settings = {
   colorSwitch: false,
 
   /**
-   * The portfolio: a /projects overview and a page per project, from the
-   * files in src/content/projects/<locale>/. false builds no project pages
-   * and takes Projects out of the menu.
+   * The customer stories: a /customers overview and a page per story, from
+   * the files in src/content/projects/<locale>/. false builds no story pages
+   * and takes Customers out of the menus.
    */
-  projects: false,
+  projects: true,
 
   /**
    * The docs: /docs/, a page for each part of the theme, from the files in

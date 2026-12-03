@@ -12,7 +12,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
 | `color` | `'blue'` (the default), `'violet'` or `'emerald'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
 | `colorSwitch` | `true` shows three dots in the footer for visitors to choose blue, violet or emerald; `false` keeps the one colour. The demo has it off. |
-| `projects` | `true` adds the projects pages and their menu item. The demo has them off. See [Projects](/docs/projects/). |
+| `projects` | `false` removes the customer stories at `/customers/` and their menu item. See [Customer stories](/docs/projects/). |
 | `docs` | `false` removes these docs and the links to them in the header's menu, the footer and the announcement bar. They're for the theme's demo; turn them off on your own site, or write your product's own docs in their place. |
 | `motion` | `false` turns the animations off. See [The page, the cards and the animations](/docs/light/). |
 | `newsletter` | `false` removes the newsletter signup under each blog post. |

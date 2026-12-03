@@ -5,7 +5,7 @@ group: Start
 order: 1
 ---
 
-Astro Flightdeck is a free theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, docs, a blog, About, Contact and a privacy page, in one of three colours and one of four languages. Projects pages are there too, turned off in the demo. You put your product's name in place of "Astro Flightdeck" and change the text.
+Astro Flightdeck is a free theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, docs, a blog, About, Contact and a privacy page, in one of three colours and one of four languages. Customer stories are at `/customers/`. You put your product's name in place of "Astro Flightdeck" and change the text.
 
 The demo's product, Flightdeck, is made up: it watches websites for uptime, speed and visitors. Its companies, people, quotes, prices and figures are examples.
 

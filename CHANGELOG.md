@@ -21,9 +21,9 @@ The first version of Astro Flightdeck, a theme for a software product, made from
 
 ### Changed from Astro Rocket
 
-- The header's menu is Features, Pricing, Docs and Blog, with a "Start free" button; About and Contact are in the footer and the phone menu.
+- The header's menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button; About and Contact are in the footer and the phone menu.
 - The footer's columns are Product and More.
-- Projects are off in the demo (`projects: false`).
+- Projects are customer stories at `/customers/` (Clientes, Clients, Klanten): six example stories in three categories, Agency, Online shop and Software, each with Before, What changed and The result. Astro Rocket's demo projects and their screenshots are gone.
 - The demo posts describe Astro Flightdeck.
 - About tells the product's story: its figures, the rules it holds to and a timeline. Contact asks for a question about the plans or a trial.
 - The closing band says "Your first site is free", with buttons to Pricing and Contact.

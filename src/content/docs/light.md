@@ -25,7 +25,7 @@ A page has two kinds of button. The primary one is solid: on a light page in the
 
 Cards and tiles (elements with `data-spot`) have an edge in the site's colour, so they stand out from both backgrounds. In dark mode they're solid and one shade lighter than the sections; grey text on them keeps at least 6.9:1. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them.
 
-A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
+A post's card ends in "Read the post" and a customer story's card in "Read the story", with an arrow that moves a little on hover. The whole card is one link.
 
 The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are in Astro Orbit's style: the site's colour, or a post's category's, from top to foot, with four corner marks, the word and the icon, the same in light and dark mode. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines.
 

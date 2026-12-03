@@ -35,8 +35,9 @@ const slugs = (bySlug: Record<string, string>) =>
 
 export const routes = {
   home: { path: '' },
-  // The portfolio, when theme.config.mjs → projects is on.
-  ...(settings.projects ? { projects: { path: 'projects' } } : {}),
+  // The customer stories, when theme.config.mjs → projects is on. The route
+  // is still called `projects`; its address is /customers/.
+  ...(settings.projects ? { projects: { path: 'customers', slugs: slugs({ es: 'clientes', fr: 'clients', nl: 'klanten' }) } } : {}),
   // Astro Flightdeck: the Pricing page (views/PricingView.astro).
   pricing: { path: 'pricing', slugs: slugs({ es: 'precios', fr: 'tarifs', nl: 'prijzen' }) },
   blog: { path: 'blog' },

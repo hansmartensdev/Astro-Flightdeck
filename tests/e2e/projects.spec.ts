@@ -1,5 +1,5 @@
 /**
- * The project pages (the portfolio), which tests/e2e/site.ts doesn't list:
+ * The customer stories (the projects collection), which tests/e2e/site.ts doesn't list:
  * every default-locale project loads without errors and passes axe, on a
  * desktop and a phone. Skipped when theme.config.mjs → projects is off.
  */
@@ -25,7 +25,7 @@ const VIEWPORTS = {
 };
 
 for (const slug of settings.projects ? slugs : []) {
-  const url = `/projects/${slug}`;
+  const url = `/customers/${slug}`;
   test.describe(url, () => {
     test('renders without console errors', async ({ page }) => {
       const errors: string[] = [];
@@ -50,20 +50,20 @@ for (const slug of settings.projects ? slugs : []) {
   });
 }
 
-test('a tag page shows the projects with that tag', async ({ page }) => {
+test('a tag page shows the stories with that tag', async ({ page }) => {
   test.skip(!settings.projects, 'projects are off');
-  await page.goto('/projects');
+  await page.goto('/customers');
   const tag = page.locator('.pj-tags a.pj-tag[href*="/tag/"]').first();
   const count = Number(await tag.locator('.pj-tag__count').innerText());
   await tag.click();
-  await expect(page).toHaveURL(/\/projects\/tag\//);
+  await expect(page).toHaveURL(/\/customers\/tag\//);
   await expect(page.locator('h1')).toHaveText(/^\s*#/);
   await expect(page.locator('.pj-grid > li')).toHaveCount(count);
 });
 
 test('the gallery beside a project title moves with its buttons', async ({ page }) => {
   test.skip(!settings.projects || !slugs.includes('astro-rocket'), 'no demo gallery');
-  await page.goto('/projects/astro-rocket');
+  await page.goto('/customers/astro-rocket');
   const gallery = page.getByRole('region', { name: /pictures/ });
   await expect(gallery).toBeVisible();
   await expect(page.getByRole('link', { name: 'View the demo' })).toBeVisible();
