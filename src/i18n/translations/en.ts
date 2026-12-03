@@ -601,9 +601,9 @@ const en = {
     toc: 'On this page',
     cta: {
       badge: 'Get started',
-      heading: 'Ready to build?',
-      lead: 'Clone Astro Flightdeck, pick a colour, and launch your next project in minutes.',
-      button: 'Get Started',
+      heading: 'New to Astro Flightdeck?',
+      lead: 'The first guide installs the theme, runs it on your computer and puts it online.',
+      button: 'Read the guide',
     },
     categories: {
       all: 'All',
@@ -712,6 +712,16 @@ const en = {
     typePost: 'Post',
     typeProject: 'Story',
     typePage: 'Page',
+  },
+  /** The 404 page, in sentence case (Velocity's ui.ts has Title Case). */
+  notFound: {
+    title: 'Page not found',
+    description: "The page you're looking for doesn't exist.",
+    heading: "Looks like you've drifted off course",
+    text: "The page you're looking for has been moved, deleted or never existed.",
+    backHome: 'Back to home',
+    browseBlog: 'Browse the blog',
+    quickLinks: 'Quick links:',
   },
 };
 

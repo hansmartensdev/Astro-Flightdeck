@@ -10,13 +10,13 @@ The contact form and the newsletter signup are Astro Actions in `src/actions/ind
 | Variable | What it is |
 |----------|------------|
 | `RESEND_API_KEY` | Your Resend key |
-| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend |
+| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend; without it, `email` in `site.config.ts` is the sender |
 | `RESEND_SEGMENT_ID` | Optional: the segment confirmed subscribers go into |
 | `SITE_URL` | Your site's address; the newsletter's confirmation link uses it |
 
 ## The contact form
 
-A message goes to `email` in `site.config.ts`. Each address can send five submissions a minute.
+A message goes to `email` in `site.config.ts`. Each visitor's IP address can send five submissions a minute.
 
 ## The newsletter
 

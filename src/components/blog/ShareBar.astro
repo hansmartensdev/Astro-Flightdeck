@@ -5,6 +5,10 @@
  * there is one (a phone), copy the link, X and LinkedIn. It stores nothing.
  *
  * It slides in when the page opens and stands still under reduced motion.
+ * Below 1280px it waits at the bottom until the post's title, description
+ * and author have scrolled away (`is-waiting`), so it never covers them;
+ * from 1280px it's a vertical rail in the margin left of the post, always
+ * there and clear of the text.
  * Render it outside the page's sections (each is a layer of its own, so a
  * later section would cover it); `data-no-reveal` keeps Motion off it.
  */
@@ -119,9 +123,40 @@ const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeUR
       translate: 0 1rem;
     }
   }
+  /* Below 1280px: hidden until the post's header has scrolled away. */
+  @media (max-width: 79.99rem) {
+    .share-bar {
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s;
+    }
+    .share-bar.is-waiting {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  /* From 1280px: a vertical rail in the margin left of the post's column
+     (max-w-6xl, 72rem, with 1.5rem of padding). */
+  @media (min-width: 80rem) {
+    .share-bar {
+      left: max(1rem, calc((100vw - 72rem) / 2 - 3.5rem));
+      top: 50%;
+      bottom: auto;
+      flex-direction: column;
+      translate: 0 -50%;
+      animation-name: share-bar-in-rail;
+    }
+  }
+  @keyframes share-bar-in-rail {
+    from {
+      opacity: 0;
+      translate: -1rem -50%;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .share-bar {
       animation: none;
+      transition: none;
     }
   }
 </style>
@@ -131,6 +166,14 @@ const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeUR
     document.querySelectorAll<HTMLElement>('[data-share-bar]').forEach((bar) => {
       if (bar.dataset.ready) return;
       bar.dataset.ready = 'true';
+
+      // Wait until the post's header (down to the author) has scrolled away.
+      const header = document.querySelector('.post-author');
+      if (header && 'IntersectionObserver' in window) {
+        const update = () => bar.classList.toggle('is-waiting', header.getBoundingClientRect().bottom > 0);
+        update();
+        new IntersectionObserver(update).observe(header);
+      }
       const status = bar.querySelector<HTMLElement>('[data-share-status]');
       const say = (text: string) => {
         if (status) status.textContent = text;

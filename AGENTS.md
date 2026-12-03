@@ -53,7 +53,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 - The contact form and the newsletter are Astro Actions in `src/actions/index.ts`. With `RESEND_API_KEY` they send through Resend (`src/lib/resend.ts`); with an endpoint set they forward JSON there; with neither, production refuses the submission. Keep the refusal: a form that drops a message without saying so is worse than one that shows an error.
 - The newsletter signup sits under each blog post (`NewsletterSignup` in `src/components/blog/`, `newsletter` in the settings), not on every page. It's double opt-in: the signup mails a signed link, and `src/pages/api/newsletter.ts` adds the address to Resend only after the click. Keep it that way, and keep `src/i18n/privacy/` in step with what the site does with personal data.
-- `src/lib/rate-limit.ts` allows five submissions a minute per address, per server instance.
+- `src/lib/rate-limit.ts` allows five submissions a minute per IP address, per server instance.
 
 ### The light and the animations
 

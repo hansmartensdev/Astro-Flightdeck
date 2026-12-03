@@ -1,5 +1,5 @@
 ---
-title: "Writing Posts and Adding Projects"
+title: "Writing posts and adding projects"
 description: "Where posts and projects live in Astro Flightdeck, and the fields that control their pages, cards and covers."
 publishedAt: 2026-11-24
 author: "Hans Martens"
@@ -18,7 +18,7 @@ Posts live in `src/content/blog/en/`. The file name is the address: `my-first-po
 
 ```md
 ---
-title: "My First Post"
+title: "My first post"
 description: "One sentence for the card and for search engines."
 publishedAt: 2026-12-01
 author: "Your Name"
@@ -30,7 +30,7 @@ tags: ["Design"]
 The text of the post.
 ```
 
-- `cover` and `icon` make the cover: the word on a grid in the site's colour, with the icon above it. The icon is any name from [lucide.dev/icons](https://lucide.dev/icons). A post with an `image` shows that picture instead.
+- `cover` and `icon` make the cover: the word in the colour of the post's `category` (product, the default, is the site's colour), with the icon above it. The icon is any name from [lucide.dev/icons](https://lucide.dev/icons). A post with an `image` shows that picture instead.
 - `tags` each get a page, such as `/blog/tag/design/`.
 - `featured: true` shows the post large at the top of the blog.
 - `draft: true` keeps a post off the live site.
@@ -40,24 +40,24 @@ The headings in a post make the "On this page" list beside it.
 
 ## A project
 
-Projects are off in the demo; `projects: true` in `src/config/theme.config.mjs` turns them on. They live in `src/content/projects/en/`, and work the same way.
+Projects are the customer stories at `/customers/`; `projects: false` in `src/config/theme.config.mjs` turns them off. They live in `src/content/projects/en/`, and work the same way: `my-shop.md` becomes `/customers/my-shop/`.
 
 ```md
 ---
-title: "Studio Portfolio"
+title: "My shop"
 description: "One sentence for the card."
-category: website
+category: shop
 year: 2026
-client: "The client's name"
-services: ["Web Design", "Web Development"]
-tags: ["Astro", "Client Work"]
+client: "The customer's name"
+services: ["Uptime", "Status pages"]
+tags: ["Uptime"]
 url: "https://example.com"
 order: 1
 ---
 ```
 
-- `category` is `website`, `product` or `open-source`.
-- `client`, `year` and `services` are the facts in the project's hero.
+- `category` is `agency`, `shop` or `software`.
+- `client`, `year` and `services` are the facts under the title: Customer, Customer since and Uses.
 - `url` and `repo` add the buttons "Visit the site" and "View the code".
 - `featured: true` and `order` decide the order: featured first, then lower numbers first.
 - A `cover` picture in `src/assets/` replaces the drawn cover.

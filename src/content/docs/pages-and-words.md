@@ -14,15 +14,15 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 | Blog | `BlogIndexView.astro`, and the post page in `src/layouts/BlogLayout.astro` | `blogPage` |
 | Customer stories | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
 | About: the product's story | `AboutView.astro` | `about` |
-| Contact: the form and the ways to reach the team | `ContactView.astro` | `contact` |
+| Contact: the form and the other ways to get in touch | `ContactView.astro` | `contact` |
 | Privacy | `PrivacyView.astro` | `privacy`, and the text in `src/i18n/privacy/<language>.astro` |
 | Newsletter confirmation | `NewsletterView.astro` | `newsletterPage` |
 | Search | `SearchView.astro` | `search` |
 | Not found | `NotFoundView.astro` | `notFound` |
 
-`search` and `notFound` are Velocity's own words, in `src/i18n/ui.ts`. To change one, add the same key to your translations file: a key there wins over `ui.ts`.
+`notFound` and most of `search` are Velocity's own words, in `src/i18n/ui.ts`; the translations file has a few `search` keys of its own. To change one, add the same key to your translations file: a key there wins over `ui.ts`.
 
-The page titles and descriptions for search engines are under `meta`. The line under the logo in the footer is `home.footerTagline`.
+The titles and descriptions for search engines of the homepage, Pricing, Contact and the newsletter confirmation are under `meta`; the other pages take theirs from their own words, such as `about.title`. The line under the logo in the footer is `home.footerTagline`.
 
 ## The homepage and Pricing
 
@@ -39,7 +39,7 @@ The parts these two pages share are in `src/components/saas/`:
 
 The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
-The call to action at the foot of the other pages takes its words from `closingContact`: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). The homepage, pricing, the blog, its posts and the customer stories pass their own heading, line and buttons; the blog's has no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`).
+The call to action at the foot of the other pages takes its words from `closingContact`: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). The homepage, pricing, the blog, its posts and the customer stories pass their own heading, line and buttons; the blog's and its posts' have no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`).
 
 ## How a page is built
 

@@ -7,7 +7,7 @@ order: 3
 
 ## The header
 
-The header floats above the page: the logo, the menu (Features, Pricing, Docs and Blog), the search icon, the theme toggle, your GitHub icon and the "Start free" button, which leads to the pricing page. The search icon opens the search page (`/search/`). At the top of the page the header has no background at all. As soon as the page scrolls, its capsule comes in: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
+The header floats above the page: the logo, the menu (Features, Pricing, Docs, Customers and Blog), the search icon, the theme toggle, your GitHub icon and the "Start free" button, which leads to the pricing page. The search icon opens the search page (`/search/`). At the top of the page the header has no background at all. As soon as the page scrolls, its capsule comes in: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 
 From 1024px wide the header shows the menu; narrower screens get a menu button. On a phone the menu opens as a panel (`src/components/site/MobileMenu.astro`): a search field, Home, the menu's items, About and Contact, each with an icon, and the header's button. [Name, links and menu](/docs/site-details/) says where the menu is set.
 
@@ -40,7 +40,7 @@ announcement: {
 
 Check that no announcement links to a page that's turned off, such as `/docs/` with `docs: false`.
 
-On a phone only the first announcement shows, with its label and title.
+Below 900px wide only the first announcement shows, with its label and title.
 
 ## How they move together
 

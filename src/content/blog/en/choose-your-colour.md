@@ -1,5 +1,5 @@
 ---
-title: "Choose Your Colour"
+title: "Choose your colour"
 description: "Astro Flightdeck comes in blue, violet and emerald. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Hans Martens"
@@ -29,7 +29,7 @@ Everything that has a colour on the site:
 
 ## In dark and light mode
 
-Each colour is a scale of eleven shades, 50 to 950,, from very light to very dark, in `src/styles/theme.css`. The site picks a shade for each place, so text keeps its contrast in dark and in light mode: white text sits on the darker shades, and coloured text on a dark page uses the lighter ones.
+Each colour is a scale of eleven shades, 50 to 950, from very light to very dark, in `src/styles/theme.css`. The site picks a shade for each place, so text keeps its contrast in dark and in light mode: white text sits on the darker shades, and coloured text on a dark page uses the lighter ones.
 
 The hero at the top of each page stays dark in light mode too, in the site's colour.
 
