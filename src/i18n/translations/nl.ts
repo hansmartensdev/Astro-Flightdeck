@@ -158,6 +158,7 @@ const nl: SiteStrings & UIStrings = {
     },
     mock: {
       label: 'Het dashboard van Flightdeck',
+      site: 'Northwind',
       sub: "4 sites · elke 30 seconden gecontroleerd vanuit 12 regio's",
       d30: '30 dagen',
       d7: '7 dagen',

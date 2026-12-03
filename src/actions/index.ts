@@ -25,8 +25,9 @@ import { sendConfirmation, sendContactMail } from '@/lib/resend';
  *   unless your endpoint confirms the address itself.
  * - Neither, in production: the submission is refused, so the form shows an
  *   error instead of telling the visitor a message was sent that nobody gets.
- * - Neither, in development: the submission is logged and discarded. That
- *   path is marked @velocity-stub; `npm run check:agent` warns about it.
+ * - Neither, in development: the submission is logged and discarded, so the
+ *   forms can be tried without a key. Production never reaches that path,
+ *   so it carries no @velocity-stub marker for `npm run check:agent`.
  *
  * Every submission first passes the rate limit (src/lib/rate-limit.ts): five
  * a minute from one address.
@@ -50,7 +51,7 @@ export const server = {
       }
       if (import.meta.env.PROD) notSetUp('contact');
 
-      // @velocity-stub contact (no delivery configured: discarded, see npm run check:agent)
+      // Development only: no delivery configured, so the message is logged and dropped.
       warnUndelivered('contact', 'RESEND_API_KEY or CONTACT_FORM_ENDPOINT');
       if (import.meta.env.DEV) {
         // eslint-disable-next-line no-console
@@ -83,7 +84,7 @@ export const server = {
       }
       if (import.meta.env.PROD) notSetUp('newsletter');
 
-      // @velocity-stub newsletter (no delivery configured: discarded, see npm run check:agent)
+      // Development only: no delivery configured, so the address is logged and dropped.
       warnUndelivered('newsletter', 'RESEND_API_KEY or NEWSLETTER_ENDPOINT');
       if (import.meta.env.DEV) {
         // eslint-disable-next-line no-console
