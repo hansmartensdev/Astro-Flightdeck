@@ -60,7 +60,7 @@ const searchPages = new Set(
 );
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://astroflightdeck.dev',
+  site: process.env.SITE_URL || 'https://flightdeck.hansmartens.dev',
 
   // Old addresses sent on to current ones (src/config/redirects.mjs).
   redirects,

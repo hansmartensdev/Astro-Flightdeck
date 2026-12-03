@@ -4,7 +4,7 @@
 
 A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in one of three colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
-**Demo:** [astroflightdeck.dev](https://astroflightdeck.dev). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
+**Demo:** [flightdeck.hansmartens.dev](https://flightdeck.hansmartens.dev). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
 Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), Hans's theme for freelancers, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media.
 
