@@ -29,10 +29,11 @@ const t = useTranslations(getLocale(Astro));
 // The GitHub icon goes to the person's own GitHub (site.config.ts →
 // socialLinks), not to the theme's; without one there's no icon.
 const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'github.com');
-// The search icon opens the search page (Pagefind); the phone menu has its
-// own search field as well.
+// The search icon opens the search page (Pagefind). On an upright phone it's
+// hidden, to give the header room: the phone menu opens with its own search
+// field instead.
 const actions = [
-  { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true },
+  { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true, class: 'fd-search-action' },
   ...(github ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }] : []),
 ];
 ---
@@ -46,6 +47,12 @@ const actions = [
 </div>
 
 <style is:global>
+  /* On an upright phone the search lives in the phone menu (MobileMenu). */
+  @media (max-width: 639px) {
+    .fd-header .fd-search-action {
+      display: none;
+    }
+  }
   /* Buttons are pills (--theme-radius-button in theme.css), so the header's
      menu links, its icon buttons and the phone menu's links are too. */
   .fd-header .nav-link,

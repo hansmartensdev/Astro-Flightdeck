@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **The homepage's heading is highlighted**, after deployvelocity.com: the last line, "up, fast and found", on a block of the hero's silver with its words in the brand's 700, and the line before it a softer grey. The heading's lines are balanced, so no word stands alone on a phone.
+- **On an upright phone the header has no search icon**, so it has room to breathe: the phone menu opens with its search field instead. Held sideways, and on larger screens, the icon stays.
+
+---
+
 ## 1.0.0
 
 The first version of Astro Flightdeck, a theme for a software product, made from Astro Rocket 3.0.

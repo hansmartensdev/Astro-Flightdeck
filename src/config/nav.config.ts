@@ -85,6 +85,8 @@ export interface HeaderAction {
   label: string;
   iconOnly?: boolean;
   target?: string;
+  /** Extra classes on the button, e.g. to hide it on a phone. */
+  class?: string;
 }
 
 /** Defaults for <Header />. Props passed to Header still win. */
