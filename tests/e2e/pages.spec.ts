@@ -97,13 +97,13 @@ test('component showcase dialog opens and closes under the CSP', async ({ page }
   await expect(cancel).toBeHidden();
 });
 
-test('only the Latin faces of the body and heading fonts are preloaded, and other scripts have a font', async ({ page }) => {
+test('only the Latin face of the body and heading font is preloaded, and other scripts have a font', async ({ page }) => {
   await page.goto('/');
   const preloads = page.locator('link[rel="preload"][as="font"]');
-  await expect(preloads).toHaveCount(2);
-  // BaseLayout preloads the first face of the first two families, which the
-  // config sorts Latin first: each preloaded file is a face whose range
-  // starts with Latin (U+0000).
+  await expect(preloads).toHaveCount(1);
+  // BaseLayout preloads the first face of the first family, Geist (the body
+  // and heading font), which the config sorts Latin first: the preloaded
+  // file is a face whose range starts with Latin (U+0000).
   const preloadRanges = await page.evaluate(() => {
     const files = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')].map((l) => new URL(l.href).pathname);
     const faces = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).filter((r): r is CSSFontFaceRule => r instanceof CSSFontFaceRule);

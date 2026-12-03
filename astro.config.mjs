@@ -115,9 +115,8 @@ export default defineConfig({
   // packages (no network at build time), with preload links and
   // metric-matched fallbacks to minimise layout shift.
   fonts: [
-    fontsourceVariable({ name: 'Manrope', pkg: 'manrope', cssVariable: '--font-manrope', weight: '200 800', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'Outfit', pkg: 'outfit', cssVariable: '--font-outfit', weight: '100 900', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'JetBrains Mono', pkg: 'jetbrains-mono', cssVariable: '--font-jetbrains-mono', weight: '100 800', fallbacks: ['monospace'] }),
+    fontsourceVariable({ name: 'Geist', pkg: 'geist', cssVariable: '--font-geist', weight: '100 900', fallbacks: ['sans-serif'] }),
+    fontsourceVariable({ name: 'Geist Mono', pkg: 'geist-mono', cssVariable: '--font-geist-mono', weight: '100 900', fallbacks: ['monospace'] }),
   ],
 
   // Route caching (stable in Astro 7). Applies to on-demand routes; prerendered

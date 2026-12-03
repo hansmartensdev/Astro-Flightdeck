@@ -84,7 +84,9 @@ const shorten = (text, limit) => {
 export async function renderCard({ title, description, siteName, hostname, themeColor, root = process.cwd() }) {
   const accent = cardAccent(themeColor);
   const logo = loadLogo(root, accent);
-  const font = fs.readFileSync(path.join(root, 'public/fonts/inter-latin-400-normal.ttf'));
+  // Geist, the site's font, from @fontsource/geist (satori reads WOFF, not WOFF2).
+  const geist = (weight) =>
+    fs.readFileSync(path.join(root, `node_modules/@fontsource/geist/files/geist-latin-${weight}-normal.woff`));
   const longTitle = title.length > 42;
 
   const brand = element('div', { alignItems: 'center', gap: 16 }, [
@@ -130,7 +132,7 @@ export async function renderCard({ title, description, siteName, hostname, theme
   const svg = await satori(card, {
     width: WIDTH,
     height: HEIGHT,
-    fonts: [400, 500, 600, 700].map((weight) => ({ name: 'Inter', data: font, weight, style: 'normal' })),
+    fonts: [400, 500, 600, 700].map((weight) => ({ name: 'Geist', data: geist(weight), weight, style: 'normal' })),
   });
   return sharp(Buffer.from(svg)).png().toBuffer();
 }

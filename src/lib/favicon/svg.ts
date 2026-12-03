@@ -2,11 +2,11 @@
  * Favicon generation — the SVG half.
  *
  * The brand mark is the first letter of the site name on a rounded square.
- * Historically it was emitted as an SVG `<text>` element relying on the
- * "Outfit" web font. Search-engine crawlers (and other renderers) do not load
+ * Historically it was emitted as an SVG `<text>` element relying on a
+ * web font. Search-engine crawlers (and other renderers) do not load
  * external fonts, so the letter never drew and Google fell back to its default
  * globe icon in the SERP. The letter is outlined to a real vector `<path>`
- * against an embedded Outfit subset instead, so the SVG is self-contained.
+ * against an embedded Geist subset instead, so the SVG is self-contained.
  *
  * This file imports nothing native, but it is still not workerd-safe: it
  * decodes the embedded font with `Buffer` and parses it with fontkit, neither
@@ -21,7 +21,7 @@
 // fontkit ships no type declarations; declare the minimal surface we use.
 // @ts-expect-error - no types published for fontkit
 import * as fontkit from 'fontkit';
-import { OUTFIT_700_SUBSET_BASE64 } from './font-data.ts';
+import { GEIST_700_SUBSET_BASE64 } from './font-data.ts';
 
 interface Glyph {
   bbox: { minX: number; minY: number; maxX: number; maxY: number };
@@ -36,7 +36,7 @@ interface Font {
 let cachedFont: Font | null = null;
 function getFont(): Font {
   if (!cachedFont) {
-    const buf = Buffer.from(OUTFIT_700_SUBSET_BASE64, 'base64');
+    const buf = Buffer.from(GEIST_700_SUBSET_BASE64, 'base64');
     cachedFont = (fontkit as { create(buf: Buffer): Font }).create(buf);
   }
   return cachedFont;
@@ -73,7 +73,7 @@ export function buildFaviconSvg(
   if (codePoint === undefined || !font.hasGlyphForCodePoint(codePoint)) {
     console.warn(
       `[favicon] No embedded glyph for "${letter}". Emitting a plain square. ` +
-        `The embedded Outfit subset covers A-Z and 0-9; regenerate it if your ` +
+        `The embedded Geist subset covers A-Z and 0-9; regenerate it if your ` +
         `site name starts with a different character.`
     );
     return wrapSvg(size, rect);
