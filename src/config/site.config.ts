@@ -73,7 +73,7 @@ export interface SiteConfig {
 const siteConfig: SiteConfig = {
   name: 'Astro Flightdeck',
   description: 'A free Astro 7 theme for a software product: a homepage, pricing, docs and a blog.',
-  url: SITE_URL || 'https://flightdeck.hansmartens.dev',
+  url: SITE_URL || 'https://astro-flightdeck.vercel.app',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
   author: 'Hans Martens',
