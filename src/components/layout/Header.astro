@@ -46,6 +46,8 @@ export interface HeaderAction {
   label: string;
   iconOnly?: boolean;
   target?: string;
+  /** Extra classes on the button, e.g. to hide it on a phone. */
+  class?: string;
 }
 
 interface Props extends HTMLAttributes<'header'> {
@@ -272,7 +274,7 @@ const buttonId = `${menuId}-button`;
                 href={action.href}
                 target={action.target}
                 aria-label={t(action.label)}
-                class={isFloating ? 'hdr-invert-text' : undefined}
+                class={[isFloating && 'hdr-invert-text', action.class].filter(Boolean).join(' ') || undefined}
               >
                 <Icon name={action.icon} size="sm" />
                 {!action.iconOnly && t(action.label)}
