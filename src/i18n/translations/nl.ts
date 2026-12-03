@@ -579,6 +579,16 @@ const nl: SiteStrings & UIStrings = {
     copied: 'De link is gekopieerd.',
     shareOn: 'Delen op {network}',
   },
+  docsPage: {
+    allPages: "Alle pagina's van de documentatie",
+    allPagesNav: "Documentatie, alle pagina's",
+    pager: 'Vorige en volgende pagina',
+    previous: 'Vorige',
+    next: 'Volgende',
+    copy: 'Kopiëren',
+    copied: 'Gekopieerd',
+    copyLabel: 'De code kopiëren',
+  },
   blogPage: {
     readMore: 'Lees het artikel',
     description:

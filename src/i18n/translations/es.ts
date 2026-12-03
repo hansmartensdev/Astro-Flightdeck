@@ -538,6 +538,16 @@ const es: SiteStrings = {
     copied: 'Se ha copiado el enlace.',
     shareOn: 'Compartir en {network}',
   },
+  docsPage: {
+    allPages: 'Todas las páginas de la documentación',
+    allPagesNav: 'Documentación, todas las páginas',
+    pager: 'Página anterior y siguiente',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    copyLabel: 'Copiar el código',
+  },
   blogPage: {
     readMore: 'Leer el artículo',
     description:

@@ -3,11 +3,12 @@
  * addresses. `index` is /docs/; every other page is /docs/<file name>/.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { settings } from '@/config/theme.config.mjs';
 
 export type Doc = CollectionEntry<'docs'>;
 
-/** The sidebar's groups, in the order they appear. */
-export const docGroups = ['Start', 'Make it yours', 'Content', 'The theme'] as const;
+/** The sidebar's groups, in the order they appear (theme.config.mjs → docsGroups). */
+export const docGroups: readonly string[] = settings.docsGroups;
 
 export async function getDocs(): Promise<Doc[]> {
   const docs = await getCollection('docs');

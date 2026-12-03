@@ -86,7 +86,7 @@ The rest is where Velocity puts it:
 
 **Customer stories** are Markdown files in `src/content/projects/<language>/`, with a `category` (`agency`, `shop` or `software`), the customer's name, the year and what they use.
 
-**Docs** are Markdown files in `src/content/docs/`, with a `group` and an `order`.
+**Docs** are Markdown files in `src/content/docs/`, with a `group` and an `order`. The groups and their order are `docsGroups` in `src/config/theme.config.mjs`.
 
 **Old addresses** go in `src/config/redirects.mjs`, as `'/old/': '/new/'`.
 
