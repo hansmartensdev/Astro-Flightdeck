@@ -8,7 +8,7 @@ import { z } from 'astro/zod';
 import { defaultLocale } from '../i18n/locales.mjs';
 
 /**
- * Projects for the portfolio (aurora.config.mjs → projects). One file per
+ * Projects for the portfolio (theme.config.mjs → projects). One file per
  * project in src/content/projects/<locale>/; the file name is the URL slug.
  */
 const projects = defineCollection({
@@ -70,7 +70,7 @@ const projects = defineCollection({
 });
 
 /**
- * The theme's docs (aurora.config.mjs → docs): one file per page in
+ * The theme's docs (theme.config.mjs → docs): one file per page in
  * src/content/docs/, in English; the file name is the address under /docs/,
  * and `index` is /docs/ itself. The sidebar lists them by `group`, then
  * `order`.
@@ -102,6 +102,6 @@ export const blogFields = () => ({
   /** The icon above that word: a Lucide name (lucide.dev/icons) or a brand
    *  mark such as brand-astro. Without it the category's icon is used. */
   icon: z.string().optional(),
-  /** false hides the comments on this post (aurora.config.mjs → comments). */
+  /** false hides the comments on this post (theme.config.mjs → comments). */
   comments: z.boolean().optional(),
 });

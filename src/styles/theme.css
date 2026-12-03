@@ -8,9 +8,9 @@
 
 @import './themes/midnight.css';
 
-/* Astro Rocket: two colours, violet (Astro Aurora's, the default) and blue
-   (Astro Rocket 2.7's, held at a true blue). The site's colour is `color` in
-   src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
+/* Three colours: blue (Tailwind CSS's blue scale, v4, the default), violet
+   and emerald. The site's colour is `color` in
+   src/config/theme.config.mjs; BaseLayout puts it on <html> as data-color,
    and the matching scale below colours the whole site. */
 :root,
 [data-color="blue"] {
@@ -41,7 +41,7 @@
 }
 
 [data-color="violet"] {
-  /* Astro Aurora's violet (themes/midnight.css), a true purple. */
+  /* Violet (themes/midnight.css), a true purple. */
   --rk-hue: 295;
   --brand-50: oklch(97% 0.015 295);
   --brand-100: oklch(94% 0.035 295);

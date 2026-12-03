@@ -34,7 +34,7 @@ const en = {
 
   announcement: {
     label: 'Announcement',
-    /** The demo's bar: switch it off in aurora.config.mjs → announcement.show. */
+    /** The demo's bar: switch it off in theme.config.mjs → announcement.show. */
     first: {
       tag: 'New',
       title: 'Flightdeck 2.0',
@@ -71,7 +71,7 @@ const en = {
     work: 'Work',
     /** The column with About, Blog and Contact. */
     more: 'More',
-    /** The demo's column with the theme's links (aurora.config.mjs → showcase). */
+    /** The demo's column with the theme's links (theme.config.mjs → showcase). */
     theme: 'The theme',
     license: 'License',
     product: 'Product',
@@ -131,7 +131,7 @@ const en = {
     loadError: "The comments couldn't be loaded. Please try again later.",
   },
 
-  // With aurora.config.mjs → pricing off, the closing band uses these.
+  // With theme.config.mjs → pricing off, the closing band uses these.
   home: {
     footerTagline: 'Uptime, speed and visitors for every site you look after, on one page.',
     hero: {

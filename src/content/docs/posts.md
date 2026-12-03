@@ -43,7 +43,7 @@ The demo's five posts describe the theme. [Getting started with Astro Flightdeck
 
 ## Comments
 
-`comments` in `src/config/aurora.config.mjs` turns them on, from Giscus (on GitHub Discussions) or Artalk (on your own server):
+`comments` in `src/config/theme.config.mjs` turns them on, from Giscus (on GitHub Discussions) or Artalk (on your own server):
 
 ```js
 comments: {

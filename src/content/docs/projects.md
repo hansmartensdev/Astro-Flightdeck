@@ -5,7 +5,7 @@ group: Content
 order: 3
 ---
 
-Projects are off in the demo: `projects: true` in `src/config/aurora.config.mjs` adds the projects pages, a Projects item in the header's menu and the phone menu, and a link in the footer's Product group.
+Projects are off in the demo: `projects: true` in `src/config/theme.config.mjs` adds the projects pages, a Projects item in the header's menu and the phone menu, and a link in the footer's Product group.
 
 Projects are files in `src/content/projects/<language>/`. The file name is the address: `src/content/projects/en/my-shop.md` is `/projects/my-shop/`. The text under the fields is the project's page.
 

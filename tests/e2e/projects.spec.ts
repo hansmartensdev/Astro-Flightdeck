@@ -1,13 +1,13 @@
 /**
  * The project pages (the portfolio), which tests/e2e/site.ts doesn't list:
  * every default-locale project loads without errors and passes axe, on a
- * desktop and a phone. Skipped when aurora.config.mjs → projects is off.
+ * desktop and a phone. Skipped when theme.config.mjs → projects is off.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { aurora } from '../../src/config/aurora.config.mjs';
+import { settings } from '../../src/config/theme.config.mjs';
 import { defaultLocale } from '../../src/i18n/locales.mjs';
 
 const dir = path.join(process.cwd(), 'src/content/projects', defaultLocale);
@@ -24,7 +24,7 @@ const VIEWPORTS = {
   mobile: { width: 390, height: 844 },
 };
 
-for (const slug of aurora.projects ? slugs : []) {
+for (const slug of settings.projects ? slugs : []) {
   const url = `/projects/${slug}`;
   test.describe(url, () => {
     test('renders without console errors', async ({ page }) => {
@@ -51,7 +51,7 @@ for (const slug of aurora.projects ? slugs : []) {
 }
 
 test('a tag page shows the projects with that tag', async ({ page }) => {
-  test.skip(!aurora.projects, 'projects are off');
+  test.skip(!settings.projects, 'projects are off');
   await page.goto('/projects');
   const tag = page.locator('.pj-tags a.pj-tag[href*="/tag/"]').first();
   const count = Number(await tag.locator('.pj-tag__count').innerText());
@@ -62,7 +62,7 @@ test('a tag page shows the projects with that tag', async ({ page }) => {
 });
 
 test('the gallery beside a project title moves with its buttons', async ({ page }) => {
-  test.skip(!aurora.projects || !slugs.includes('astro-rocket'), 'no demo gallery');
+  test.skip(!settings.projects || !slugs.includes('astro-rocket'), 'no demo gallery');
   await page.goto('/projects/astro-rocket');
   const gallery = page.getByRole('region', { name: /pictures/ });
   await expect(gallery).toBeVisible();

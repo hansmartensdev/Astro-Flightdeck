@@ -1,9 +1,9 @@
 /**
  * Projects (the portfolio): the only place that maps a project to its URL.
- * Off when aurora.config.mjs → projects is false.
+ * Off when theme.config.mjs → projects is false.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { defaultLocale, isValidLocale, type Locale } from '@/i18n/config';
 import { localizeRoute } from '@/i18n/paths';
 
@@ -61,7 +61,7 @@ export function getProjectTags(projects: Project[]): { name: string; slug: strin
 
 /** The projects in one language, featured first, then by `order`. Empty when projects are off. */
 export async function getProjects(locale: Locale | string = defaultLocale): Promise<Project[]> {
-  if (!aurora.projects) return [];
+  if (!settings.projects) return [];
   const entries = await getCollection(
     'projects',
     (entry) => getProjectLocale(entry) === locale && (import.meta.env.PROD ? !entry.data.draft : true)

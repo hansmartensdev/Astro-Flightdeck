@@ -8,7 +8,7 @@
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
 /** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet' | 'emerald', colorSwitch: boolean, projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
-export const aurora = {
+export const settings = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
    * pages, the forms, dates and <html lang>, from

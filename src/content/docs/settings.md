@@ -1,11 +1,11 @@
 ---
 title: Settings
-description: The theme's switches in src/config/aurora.config.mjs, and what each one turns on or off.
+description: The theme's switches in src/config/theme.config.mjs, and what each one turns on or off.
 group: Start
 order: 2
 ---
 
-The theme's switches are in `src/config/aurora.config.mjs`. Each one has a comment in the file that says what it does.
+The theme's switches are in `src/config/theme.config.mjs`. Each one has a comment in the file that says what it does.
 
 | Setting | What it does |
 |---------|--------------|

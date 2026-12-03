@@ -15,7 +15,7 @@ From 1024px wide the header shows the menu; narrower screens get a menu button. 
 
 The bar sits above the header, on a gradient in the site's colour, with one or two announcements. Each is a link with an optional label such as "New", a title and a line. Visitors can close it, unless `closable` is `false`.
 
-It's set in `announcement` in `src/config/aurora.config.mjs`:
+It's set in `announcement` in `src/config/theme.config.mjs`:
 
 ```js
 announcement: {

@@ -1,5 +1,5 @@
 /**
- * The docs (aurora.config.mjs → docs): the pages in sidebar order and their
+ * The docs (theme.config.mjs → docs): the pages in sidebar order and their
  * addresses. `index` is /docs/; every other page is /docs/<file name>/.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';

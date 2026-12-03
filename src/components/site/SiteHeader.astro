@@ -4,7 +4,7 @@
  * every page, and upgrades never overwrite it.
  *
  * Astro Rocket: above the header sits the announcement bar, when
- * aurora.config.mjs → announcement.show is on (fx/AnnounceBar; its text is
+ * theme.config.mjs → announcement.show is on (fx/AnnounceBar; its text is
  * `announcement` in the translations). Bar and header are one sticky block
  * at the top of the page: the page scrolls, the bar goes up with it, and
  * the block sticks once the header reaches the top (top: minus the bar's
@@ -18,13 +18,13 @@ import Header from '@/components/layout/Header.astro';
 import AnnounceBar from '@/components/fx/AnnounceBar.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import MobileMenu from '@/components/site/MobileMenu.astro';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
 type Props = ComponentProps<typeof Header>;
 
-const bar = aurora.announcement;
+const bar = settings.announcement;
 const t = useTranslations(getLocale(Astro));
 // The GitHub icon goes to the person's own GitHub (site.config.ts →
 // socialLinks), not to the theme's; without one there's no icon.
@@ -37,9 +37,9 @@ const actions = [
 ];
 ---
 
-<div class="aurora-top">
-  {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
-  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="aurora-header">
+<div class="fd-top">
+  {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
+  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
@@ -48,22 +48,22 @@ const actions = [
 <style is:global>
   /* Buttons are pills (--theme-radius-button in theme.css), so the header's
      menu links, its icon buttons and the phone menu's links are too. */
-  .aurora-header .nav-link,
-  .aurora-header a.rounded-md,
-  .aurora-header button.rounded-md,
+  .fd-header .nav-link,
+  .fd-header a.rounded-md,
+  .fd-header button.rounded-md,
   .mm-link {
     border-radius: 9999px;
   }
   /* Where the header is dark (dark mode, or over the hero), its light button
      is the hero's: its soft silver with a gradient, a thin edge and dark
      text, the same as the hero's heading and button; lighter on hover. */
-  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary {
+  :is(.dark .fd-header, .fd-header.dark) .bg-primary {
     background-color: oklch(94% 0.012 var(--rk-hue));
     background-image: linear-gradient(oklch(94% 0.012 var(--rk-hue)), oklch(88% 0.016 var(--rk-hue)));
     border-color: oklch(82% 0.018 var(--rk-hue));
     color: oklch(16% 0.03 var(--rk-hue));
   }
-  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary:hover {
+  :is(.dark .fd-header, .fd-header.dark) .bg-primary:hover {
     background-image: linear-gradient(oklch(96.5% 0.01 var(--rk-hue)), oklch(91% 0.014 var(--rk-hue)));
   }
   :root {
@@ -73,8 +73,8 @@ const actions = [
   /* The header's hover ground (the icons, the menu's links): see-through
      white glass instead of black while the header is dark, over the hero
      and in dark mode, as the glass buttons in the hero. */
-  .aurora-top .aurora-header.dark,
-  html.dark .aurora-top .aurora-header {
+  .fd-top .fd-header.dark,
+  html.dark .fd-top .fd-header {
     --color-secondary: rgb(255 255 255 / 0.12);
   }
 
@@ -82,24 +82,24 @@ const actions = [
      (narrower than 640px) or on its side (lower than 500px), leaves it out:
      the phone menu has it. */
   @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
-    .aurora-top .hdr-invert-cta {
+    .fd-top .hdr-invert-cta {
       display: none;
     }
   }
   /* Until the script has measured the bar: one line's height. */
-  :root:has(.aurora-bar:not([hidden])) {
+  :root:has(.fd-bar:not([hidden])) {
     --announce-h: 2.75rem;
   }
   /* The bar and the header as one block in the page's flow, so the page
      starts below both. It sticks with the bar just above the screen. */
-  .aurora-top {
+  .fd-top {
     position: sticky;
     top: calc(-1 * var(--announce-h));
     z-index: 50;
   }
   /* The floating header: a capsule 12px below the bar (or the top of the
      screen), with the page showing around it. */
-  .aurora-top .aurora-header {
+  .fd-top .fd-header {
     margin-top: 12px;
     width: calc(100% - 2rem);
   }
@@ -110,13 +110,13 @@ const actions = [
      In the base layer: the header's own colours are !important Tailwind
      utilities, and for !important rules an earlier layer wins. */
   @layer base {
-    .aurora-top .aurora-header {
+    .fd-top .fd-header {
       border-radius: 1rem !important;
       transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
-    .aurora-top .aurora-header.rk-header-rest,
-    .aurora-top .aurora-header.dark,
-    html.dark .aurora-top .aurora-header {
+    .fd-top .fd-header.rk-header-rest,
+    .fd-top .fd-header.dark,
+    html.dark .fd-top .fd-header {
       background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
       border-color: rgb(255 255 255 / 0.12) !important;
       box-shadow:
@@ -126,16 +126,16 @@ const actions = [
       backdrop-filter: blur(22px) saturate(1.6) !important;
     }
   }
-  .aurora-bar[hidden] {
+  .fd-bar[hidden] {
     display: none;
   }
   /* announcement.mobile: false. Hidden on a phone: the observer then
      reports 0, so the header sits at the top. */
   @media (max-width: 639px) {
-    .aurora-bar.aurora-bar--no-phone {
+    .fd-bar.fd-bar--no-phone {
       display: none;
     }
-    :root:has(.aurora-bar--no-phone) {
+    :root:has(.fd-bar--no-phone) {
       --announce-h: 0px;
     }
   }
@@ -146,7 +146,7 @@ const actions = [
    *  sizes after layout, so reading them doesn't force a reflow. A closed
    *  bar (hidden) reports 0. */
   function initBarHeight() {
-    const bar = document.querySelector<HTMLElement>('.aurora-bar');
+    const bar = document.querySelector<HTMLElement>('.fd-bar');
     if (!bar || bar.dataset.heightInit) return;
     bar.dataset.heightInit = 'true';
     const root = document.documentElement;
@@ -162,7 +162,7 @@ const actions = [
    *  the hero has scrolled away under it, at the second section, as in
    *  Astro Rocket 2.7. It only changes its colours; the browser moves it. */
   function initHeaderFlip() {
-    const header = document.querySelector<HTMLElement>('.aurora-header');
+    const header = document.querySelector<HTMLElement>('.fd-header');
     if (!header || header.dataset.flipInit) return;
     header.dataset.flipInit = 'true';
     let queued = false;

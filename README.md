@@ -46,7 +46,7 @@ The site runs at http://localhost:4321. Set `SITE_URL` in `.env` and on your hos
 ## Make it yours
 
 1. **Your product's name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The name is the logo and the favicon's letter. The GitHub link in `socialLinks` is the GitHub icon in the header.
-2. **Your colour:** `color` in `src/config/aurora.config.mjs`.
+2. **Your colour:** `color` in `src/config/theme.config.mjs`.
 3. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `home` for the homepage, `plans` for the plans and prices, `pricingPage`, `about`, `contact` and so on.
 4. **Your posts:** replace the demo's files in `src/content/blog/en/`.
 5. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
@@ -55,7 +55,7 @@ The demo post "Make Astro Flightdeck yours" goes through the same steps.
 
 ## Settings
 
-The theme's switches are in `src/config/aurora.config.mjs`. Each one is explained in the file.
+The theme's switches are in `src/config/theme.config.mjs`. Each one is explained in the file.
 
 | Setting | What it does |
 |---|---|
@@ -103,7 +103,7 @@ Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each s
 
 ## Languages
 
-A site has one language, `language` in `aurora.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
+A site has one language, `language` in `theme.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
 
 For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
 
@@ -130,6 +130,6 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Credits and licence
 
-Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket) and [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), his other themes, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), his theme for freelancers, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
 
 MIT licence, see [LICENSE](LICENSE).

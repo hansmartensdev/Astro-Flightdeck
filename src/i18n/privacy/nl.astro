@@ -5,7 +5,7 @@
  * (the Dutch name of the GDPR) uses.
  */
 import siteConfig from '@/config/site.config';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 
 interface Props {
   /** The host's name: Vercel, Netlify or Cloudflare. */
@@ -14,10 +14,10 @@ interface Props {
 
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
-const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
-const barClosable = aurora.announcement.show && aurora.announcement.closable !== false;
+const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
 <p>
@@ -47,7 +47,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   Grondslag: mijn gerechtvaardigd belang bij het beantwoorden van berichten die mensen me sturen.
 </p>
 
-{aurora.newsletter && (
+{settings.newsletter && (
   <>
     <h2>De nieuwsbrief</h2>
     <p>
@@ -110,7 +110,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   dezelfde modus opent. De keuze blijft op je apparaat en wordt niet naar mij of iemand anders
   gestuurd. Je verwijdert hem door de gegevens van deze website in je browser te wissen.
 </p>
-{aurora.colorSwitch && (
+{settings.colorSwitch && (
   <p>
     Als je met de bolletjes onderaan de pagina een kleur kiest, onthoudt je browser die op dezelfde manier, zodat de volgende pagina in die kleur opent.
   </p>
@@ -136,7 +136,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   </li>
   <li>
     <strong>Resend</strong>: bezorging van berichten uit het contactformulier
-    {aurora.newsletter ? ', en het bijhouden en versturen van de nieuwsbrief' : ''}
+    {settings.newsletter ? ', en het bijhouden en versturen van de nieuwsbrief' : ''}
   </li>
   {comments === 'giscus' && (
     <li>
@@ -157,7 +157,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   antwoorden.
 </p>
 
-{aurora.newsletter && (
+{settings.newsletter && (
   <p>
     Je e-mailadres voor de nieuwsbrief bewaar ik tot je je afmeldt of me vraagt het te verwijderen.
   </p>

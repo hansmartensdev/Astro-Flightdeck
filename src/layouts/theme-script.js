@@ -18,7 +18,7 @@
       (fallback === 'dark' || (fallback === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)));
   root.classList.toggle('dark', dark);
 
-  // With the colour switch on (data-color-switch, aurora.config.mjs →
+  // With the colour switch on (data-color-switch, theme.config.mjs →
   // colorSwitch), a colour the visitor chose in the footer wins over the
   // site's own. Only the theme's colours are accepted.
   if ('colorSwitch' in root.dataset) {

@@ -37,11 +37,11 @@ It's MIT-licensed, [on GitHub](https://github.com/hansmartensdev/Astro-Rocket), 
 
 ## What changed in 3.0
 
-Version 3.0 is a rebuild on the base of Astro Aurora, my other theme, and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
+Version 3.0 is a rebuild on Velocity and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
 
 ## One colour, set in one file
 
-There are three colours: Violet from Astro Aurora, Blue, and Emerald, a deep green. You pick one with `color` in `src/config/aurora.config.mjs`; Violet is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
+There are three colours: Violet, Blue, and Emerald, a deep green. You pick one with `color` in `src/config/theme.config.mjs`; Violet is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
 
 ## The hero
 
@@ -53,7 +53,7 @@ The demo opens in dark mode. The button in the header switches to light, and the
 
 ## The animations
 
-When a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in. Below the hero, sections and cards rise into view as you scroll to them. With reduced motion everything is there at once, and `motion: false` in `aurora.config.mjs` turns the animations off. More in [The animations](/blog/the-animations/).
+When a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in. Below the hero, sections and cards rise into view as you scroll to them. With reduced motion everything is there at once, and `motion: false` in `theme.config.mjs` turns the animations off. More in [The animations](/blog/the-animations/).
 
 ## What's in it
 
@@ -63,13 +63,13 @@ When a page loads, the hero's badge, heading, line and buttons slide up one afte
 - A **contact form** and a **newsletter** with double opt-in, both sent through Resend
 - **Search** with Pagefind
 - Structured data, a sitemap, `robots.txt`, and a share image made for every page
-- **One language per site**: English, Spanish, French or Dutch, set with `language` in `aurora.config.mjs`
+- **One language per site**: English, Spanish, French or Dutch, set with `language` in `theme.config.mjs`
 - Lucide icons through one `Icon` component
 - Deploys to **Vercel, Netlify, Cloudflare** or a Node server; the build picks the adapter for the host
 
 ## Where it came from
 
-Astro Rocket started as a fork of **[Velocity](https://github.com/southwellmedia/velocity)** by Southwell Media, an Astro boilerplate with a design system underneath it, and full credit to them for that foundation. On top of that fork I set out to build my own website, [hansmartens.dev](https://hansmartens.dev), and before that site was finished, I realised what I was building could be useful to more people than me. So I released a version of it, with demo content, as a theme of its own. Astro Aurora, the base of 3.0, is built on Velocity too.
+Astro Rocket started as a fork of **[Velocity](https://github.com/southwellmedia/velocity)** by Southwell Media, an Astro boilerplate with a design system underneath it, and full credit to them for that foundation. On top of that fork I set out to build my own website, [hansmartens.dev](https://hansmartens.dev), and before that site was finished, I realised what I was building could be useful to more people than me. So I released a version of it, with demo content, as a theme of its own.
 
 Since the release, users have opened issues with ideas and bug reports, and contributors are credited in the commits.
 

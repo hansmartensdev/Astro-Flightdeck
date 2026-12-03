@@ -7,7 +7,7 @@ order: 2
 
 ## The colour
 
-`color` in `src/config/aurora.config.mjs` picks one of three colours: `'blue'` (the default), `'violet'` or `'emerald'`, a deep green. Blue is Tailwind CSS's blue scale (v4), violet is Astro Aurora's. The colour runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, three dots in the footer let a visitor choose blue, violet or emerald. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. `colorSwitch: false`, as in the demo, keeps one colour.
+`color` in `src/config/theme.config.mjs` picks one of three colours: `'blue'` (the default), `'violet'` or `'emerald'`, a deep green. Blue is Tailwind CSS's blue scale (v4). The colour runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, three dots in the footer let a visitor choose blue, violet or emerald. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. `colorSwitch: false`, as in the demo, keeps one colour.
 
 Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]`, `[data-color="violet"]` and `[data-color="emerald"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 

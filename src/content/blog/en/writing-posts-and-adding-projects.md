@@ -40,7 +40,7 @@ The headings in a post make the "On this page" list beside it.
 
 ## A project
 
-Projects are off in the demo; `projects: true` in `src/config/aurora.config.mjs` turns them on. They live in `src/content/projects/en/`, and work the same way.
+Projects are off in the demo; `projects: true` in `src/config/theme.config.mjs` turns them on. They live in `src/content/projects/en/`, and work the same way.
 
 ```md
 ---

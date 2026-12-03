@@ -6,7 +6,7 @@
  * own profiles (site.config.ts → socialLinks), then the groups of links
  * (Product, More, and The theme with the components page on), and underneath
  * the copyright, the privacy page and the theme's credit: "Built with Astro
- * Rocket by Hans Martens". Projects follow aurora.config.mjs → projects; a
+ * Rocket by Hans Martens". Projects follow theme.config.mjs → projects; a
  * group with no links left is dropped. Labels come from `footer` in the
  * translations.
  */
@@ -15,7 +15,7 @@ import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
 import ColorSwitch from '@/components/site/ColorSwitch.astro';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
@@ -39,7 +39,7 @@ const linkGroups = [
     links: [
       { label: t('nav.features'), href: `${localizeRoute('home', locale)}#features` },
       { label: t('nav.pricing'), href: localizeRoute('pricing', locale) },
-      ...(aurora.projects ? [{ label: t('nav.projects'), href: localizeRoute('projects', locale) }] : []),
+      ...(settings.projects ? [{ label: t('nav.projects'), href: localizeRoute('projects', locale) }] : []),
     ],
   },
   {
@@ -51,13 +51,13 @@ const linkGroups = [
     ],
   },
   // The theme's own links, for the demo: they go with the components page
-  // (aurora.config.mjs → showcase), so a site with it off has none.
-  ...(aurora.showcase
+  // (theme.config.mjs → showcase), so a site with it off has none.
+  ...(settings.showcase
     ? [
         {
           title: t('footer.theme'),
           links: [
-            ...(aurora.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale) }] : []),
+            ...(settings.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale) }] : []),
             { label: t('nav.components'), href: localizeRoute('components', locale) },
             { label: t('nav.github'), href: repo, external: true },
             { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
@@ -68,7 +68,7 @@ const linkGroups = [
 ].filter((group) => group.links.length > 0);
 ---
 
-{aurora.backToTop && <BackToTop />}
+{settings.backToTop && <BackToTop />}
 
 <Footer
   {...Astro.props}
@@ -84,12 +84,12 @@ const linkGroups = [
   <Fragment slot="bottom">
     <p class="text-sm text-foreground-muted">
       {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
-      <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
+      <a href={localizeRoute('privacy', locale)} class="fd-credit">{t('privacy.link')}</a>
     </p>
-    {aurora.colorSwitch && <ColorSwitch />}
+    {settings.colorSwitch && <ColorSwitch />}
     <p class="text-sm text-foreground-muted">
-      {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Flightdeck</a> {t('footer.creditBy')}{' '}
-      <a href="https://hansmartens.dev" class="aurora-credit">Hans Martens</a>
+      {t('footer.creditWith')} <a href={repo} class="fd-credit">Astro Flightdeck</a> {t('footer.creditBy')}{' '}
+      <a href="https://hansmartens.dev" class="fd-credit">Hans Martens</a>
     </p>
   </Fragment>
 </Footer>
@@ -104,16 +104,16 @@ const linkGroups = [
     background-color: var(--background);
   }
   /* The credit's links: underlined, so they read as links in the grey line. */
-  .aurora-credit {
+  .fd-credit {
     color: var(--color-foreground);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
-  .aurora-credit:hover {
+  .fd-credit:hover {
     color: var(--brand-600);
   }
-  :global(.dark) .aurora-credit:hover {
+  :global(.dark) .fd-credit:hover {
     color: var(--brand-300);
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 /**
  * Motion: Astro Rocket's animation system, brought back from Rocket 2.7.
- * LandingLayout and BlogLayout render it when aurora.config.mjs → motion is
+ * LandingLayout and BlogLayout render it when theme.config.mjs → motion is
  * on; with it off, nothing on the page slides or fades in.
  *
  * One easing curve for everything: cubic-bezier(0.16, 1, 0.3, 1), a strong
@@ -289,10 +289,10 @@
     /* The header drops in from above, just after the hero starts, when a
        visitor arrives; moving between this site's own pages it stays put
        (.nav-within, set by the layout's theme script). */
-    .aurora-top .aurora-header {
+    .fd-top .fd-header {
       animation: rk-header-drop 0.8s var(--rv-ease) 150ms both;
     }
-    .nav-within .aurora-top .aurora-header {
+    .nav-within .fd-top .fd-header {
       animation: none;
     }
   }

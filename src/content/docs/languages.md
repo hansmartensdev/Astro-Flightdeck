@@ -5,7 +5,7 @@ group: The theme
 order: 3
 ---
 
-A site has one language: `language` in `src/config/aurora.config.mjs`, `'en'`, `'es'`, `'fr'` or `'nl'`. The menus, the pages, the forms and their emails, dates and `<html lang>` follow it.
+A site has one language: `language` in `src/config/theme.config.mjs`, `'en'`, `'es'`, `'fr'` or `'nl'`. The menus, the pages, the forms and their emails, dates and `<html lang>` follow it.
 
 The words are in `src/i18n/translations/<language>.ts`, grouped by page, including the plans and their prices, and the privacy page's text is in `src/i18n/privacy/<language>.astro`. A new word goes into all four files.
 

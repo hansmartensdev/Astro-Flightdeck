@@ -6,7 +6,7 @@
  * rounded square in the site's colour: the same badge as the logo in the header
  * (site/Monogram.astro). The name and the colour come from the built
  * homepage (its og:site_name and the data-color on <html>), so they are the
- * ones in site.config.ts and aurora.config.mjs, and the favicon follows them
+ * ones in site.config.ts and theme.config.mjs, and the favicon follows them
  * without a setting of its own. With your own logo (site.config.ts →
  * branding.logo.letter: false) the page has no letter badge, and this leaves
  * your public/favicon.svg as it is.

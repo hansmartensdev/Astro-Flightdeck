@@ -36,4 +36,4 @@ When a reader's device asks for reduced motion, everything appears without movin
 
 ## Switching it off
 
-In `src/config/aurora.config.mjs`, `motion: false` switches off the hero, header and scroll animations, and `readingProgress: false` removes the bar in posts.
+In `src/config/theme.config.mjs`, `motion: false` switches off the hero, header and scroll animations, and `readingProgress: false` removes the bar in posts.

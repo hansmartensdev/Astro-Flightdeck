@@ -6,12 +6,12 @@
  */
 import ProjectsIndexView from '@/views/ProjectsIndexView.astro';
 import ProjectView from '@/views/ProjectView.astro';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { defaultLocale, locales, type Locale } from '@/i18n';
 import { getProjectsPaths, type ProjectsRoute } from '@/lib/projects';
 
 export async function getStaticPaths() {
-  if (!aurora.projects) return [];
+  if (!settings.projects) return [];
   const paths = [];
   for (const lang of locales.filter((l) => l !== defaultLocale)) {
     for (const { slug, route } of await getProjectsPaths(lang)) {
