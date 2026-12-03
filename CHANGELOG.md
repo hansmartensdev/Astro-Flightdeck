@@ -25,6 +25,10 @@ The first version of Astro Flightdeck, a theme for a software product, made from
 - The footer's columns are Product and More.
 - Projects are off in the demo (`projects: false`).
 - The demo posts describe Astro Flightdeck.
+- About tells the product's story: its figures, the rules it holds to and a timeline. Contact asks for a question about the plans or a trial.
+- The closing band says "Your first site is free", with buttons to Pricing and Contact.
+- The homepage's hero has the grid of fine lines too, like every other page.
+- The docs describe Astro Flightdeck.
 
 ### Removed
 

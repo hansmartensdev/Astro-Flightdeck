@@ -2,7 +2,7 @@
  * Site copy — English (default locale).
  *
  * This file is yours: upgrades never overwrite it. Put page copy here and use
- * it with `const t = useTranslations(locale); t('portfolio.hero.role')`.
+ * it with `const t = useTranslations(locale); t('home.hero.line1')`.
  * Any key from src/i18n/ui.ts can also be overridden here.
  *
  * Other locales live next to this file (es.ts, fr.ts, …). Missing keys fall
@@ -10,21 +10,17 @@
  */
 const en = {
   site: {
-    tagline: 'Changelogs and roadmaps for software teams',
+    tagline: 'Uptime, speed and visitors for your sites',
   },
 
   meta: {
-    portfolio: {
-      title: 'Free open-source Astro 7 theme',
-      description: 'A free, lightning-fast Astro 7 starter theme to build anything on.',
-    },
     newsletter: {
       title: 'Confirm your subscription',
       description: 'Confirm that you want new posts by email.',
     },
     contact: {
       title: 'Contact',
-      description: "Starting something new? Tell me about your project and I'll get back to you within one working day.",
+      description: 'Questions about Flightdeck, its plans or a trial for your agency? Send a message and get an answer within one working day.',
     },
     home: {
       title: 'Uptime, speed and visitors for your sites',
@@ -52,7 +48,6 @@ const en = {
 
   nav: {
     docs: 'Docs',
-    /** The About page in the menu: one person's site. */
     about: 'About',
     navigate: 'Navigate',
     getInTouch: 'Get in touch',
@@ -81,8 +76,6 @@ const en = {
     license: 'License',
     product: 'Product',
   },
-
-
 
   /**
    * The forms' own messages, beside Velocity's under `form` in src/i18n/ui.ts
@@ -137,7 +130,6 @@ const en = {
     requiresJs: 'The comments need JavaScript to load.',
     loadError: "The comments couldn't be loaded. Please try again later.",
   },
-
 
   // With aurora.config.mjs → pricing off, the closing band uses these.
   home: {
@@ -493,97 +485,15 @@ const en = {
     },
   },
 
+  /** The closing band at the foot of most pages (fx/ClosingCta.astro): the
+   *  first button goes to Pricing, the second to Contact. */
   closingContact: {
-    eyebrow: "Let's talk",
-    title: "Let's talk about what you need",
-    lead: 'The first talk is free and informative, with no obligations. And from the first conversation to the final delivery, it\'s me.',
-    primary: 'Send a message',
-    secondary: 'See the projects',
-    blog: 'Read the blog',
+    eyebrow: 'Start today',
+    title: 'Your first site is free',
+    lead: 'Add a site in a minute and see its uptime, speed and visitors. No card needed.',
+    primary: 'Start free',
+    secondary: 'Ask a question',
   },
-
-  // The portfolio homepage (aurora.config.mjs → homepage: 'portfolio').
-  /** The homepage (views/PortfolioHomeView.astro): Astro Rocket 2.7's words. */
-  portfolio: {
-    hero: {
-      badge: 'Available for new projects',
-      /** The heading is the site's name (site.config.ts → name), a dash and
-       *  this role. A developer writes 'Developer', a designer 'Web Designer'. */
-      role: 'Web Designer & Developer',
-      lead: 'I design and build fast, accessible websites with Astro, from the first sketch to the day the site goes live.',
-      /** To the projects (to About with projects off). */
-      primary: 'See my work',
-      /** To the contact page. */
-      secondary: 'Get in touch',
-    },
-    /** The running row under the hero: 2.7's stack strip. */
-    ticker: {
-      p1: 'Astro',
-      p2: 'Tailwind CSS',
-      p3: 'TypeScript',
-      p4: 'React',
-      p5: 'GitHub',
-      p6: 'Vercel',
-      p7: 'Claude',
-    },
-    services: {
-      eyebrow: 'What I do',
-      title: 'Design, build, optimise',
-      lead: 'Every project gets all three services.',
-      learnMore: 'Learn more',
-      items: [
-        { icon: 'layout', title: 'Web Design', body: 'Interfaces that feel obvious. Layouts shaped around your content, your brand, and how people actually read on a screen.' },
-        { icon: 'code', title: 'Web Development', body: 'Sites built to last. Astro, Tailwind, and a clean architecture: fast on day one, easy to maintain on day 500.' },
-        { icon: 'trending-up', title: 'Web Optimisation', body: 'SEO, Core Web Vitals, and accessibility, built in from day one so your site ranks, loads well, and works for every visitor.' },
-      ],
-    },
-    workWithMe: {
-      eyebrow: 'Work with me',
-      title: "Let's build your website",
-      lead: 'What you get when we work together.',
-      cta: 'Read my services page',
-      items: [
-        { icon: 'palette', title: 'Custom design', body: 'Designed around your business, your content, and your customers.' },
-        { icon: 'zap', title: 'A lightning-fast website', body: 'Pages that open instantly, on every phone and every connection.' },
-        { icon: 'search', title: 'Found by Google and AI', body: 'Every page built so search engines and AI assistants read it cleanly and customers can find you.' },
-        { icon: 'shield-check', title: 'Zero maintenance', body: 'Kept up to date and secure with the care plan, so you can focus on your business.' },
-      ],
-    },
-    work: {
-      eyebrow: 'Selected work',
-      title: "Projects I've built",
-      all: 'View all projects',
-    },
-    quotes: {
-      eyebrow: 'Testimonials',
-      title: 'What clients say',
-      items: [
-        { quote: 'The new site launched on time and hit every goal we set. Performance improved dramatically: load times dropped and the feedback from our customers has been overwhelmingly positive.', name: 'Alex Morgan', role: 'Founder, Bright Studio', label: 'Bright Studio' },
-        { quote: 'Straightforward from first conversation to final handover. The right questions were asked, we were kept in the loop throughout, and the end result exceeded what we imagined. Would recommend without hesitation.', name: 'Sarah Chen', role: 'CEO, Luma Agency', label: 'Luma Agency' },
-      ],
-    },
-    about: {
-      eyebrow: 'About me',
-      title: 'Designer, developer,',
-      titleHighlight: 'and blogger.',
-      body: 'Sixteen years of hands-on experience, based in Amsterdam and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.',
-      body2: 'On the blog, I share the ideas and decisions that shape my work.',
-      more: 'More about me',
-      statsIntro: 'A few things about me.',
-      years: '16',
-      yearsLabel: 'Years Experience',
-      astro: 'Building with Astro',
-      worldwide: 'Working worldwide',
-      basedIn: 'Based in Amsterdam',
-    },
-    posts: {
-      eyebrow: 'From the blog',
-      title: 'Featured',
-      all: 'View all posts',
-    },
-  },
-
-
 
   /** The projects overview and a project's page (views/ProjectsIndexView.astro,
    *  views/ProjectView.astro): Rocket 2.7's text. */
@@ -690,70 +600,88 @@ const en = {
     },
   },
 
-  /** The About page (views/AboutView.astro): a person's page, the demo's
-   *  web designer. The heading is the site's name and portfolio.hero.role. */
+  /** The About page (views/AboutView.astro): the product's story, its
+   *  figures, what it holds to and its timeline. The demo's are examples. */
   about: {
-    title: 'About me',
-    description: 'Who I am, how I work and the tools I use.',
+    title: 'About',
+    description: 'Why Flightdeck exists, what it holds to, and how it grew.',
     hero: {
-      badge: 'About me',
-      lead: 'I design and build websites for small businesses and independent professionals, from Amsterdam, for clients anywhere.',
+      badge: 'About Flightdeck',
+      line1: 'Made by people who',
+      line2: 'look after websites',
+      lead: 'Flightdeck started as the tool a small web agency needed for its own client sites. Now it watches sites for teams of every size.',
     },
-    who: {
-      eyebrow: 'Who I am',
-      title: 'Sixteen years of building for the web',
+    story: {
+      eyebrow: 'The story',
+      title: 'Three tools became one page',
       /** One paragraph each; add or remove lines as you like. */
       body: [
-        "I've designed and built websites for sixteen years. Today I build them with Astro, Tailwind CSS and TypeScript, the tools this site is made with.",
-        'I work on my own, so you talk to the person who does the work, from the first conversation to the day your site goes live.',
-        "I'm based in Amsterdam and work with clients worldwide, by email, phone and video.",
+        'In 2023 a small agency looked after forty client sites with three tools: one for uptime, one for speed and one for visitors. A broken site meant checking all three.',
+        'Flightdeck put the three side by side, per site and per client, and sent one alert with everything in it. The agency\'s clients asked for it next.',
+        'Today Flightdeck checks sites from twelve regions, hosts its data in the EU, and counts visitors without cookies.',
+      ],
+      factsIntro: 'Flightdeck in numbers',
+      /** `value` counts up; `icon` (a Lucide name) shows an icon instead. */
+      facts: [
+        { value: '12', label: 'Regions checking your sites' },
+        { value: '30', label: 'Seconds between checks' },
+        { icon: 'server', label: 'Data hosted in the EU' },
+        { icon: 'cookie', label: 'No cookies, no banner' },
       ],
     },
-    how: {
-      eyebrow: 'How I work',
-      title: 'What every website I build gets',
+    values: {
+      eyebrow: 'What it holds to',
+      title: 'Three rules for every feature',
       items: [
-        { icon: 'zap', title: 'Fast pages', body: 'Pages load quickly on every phone and connection. I leave scripts out unless a page needs them, and check every site with Lighthouse.' },
-        { icon: 'users', title: 'Built for everyone', body: 'Text people can read, buttons people can reach, and pages that work with a keyboard or a screen reader.' },
-        { icon: 'wrench', title: 'Easy to look after', body: 'Clean code on Astro 7 and Tailwind CSS 4, so the site is easy to change and to keep up to date.' },
+        { icon: 'bell-off', title: 'Calm alerts', body: 'An alert goes out only when two regions agree a site is down, so a slow network never wakes anyone at night.' },
+        { icon: 'shield-check', title: 'Visitors\' privacy', body: 'Visitors are counted without cookies and without storing their addresses, so a site needs no cookie banner for it.' },
+        { icon: 'download', title: 'Your data stays yours', body: 'Every check and every visit can be downloaded as CSV, and deleting an account deletes its data.' },
       ],
     },
-    tools: {
-      eyebrow: 'Tools I use',
-      title: 'The tools behind my work',
+    timeline: {
+      eyebrow: 'Timeline',
+      title: 'How Flightdeck grew',
+      items: [
+        { year: '2023', title: 'One agency, forty sites', body: 'Uptime, speed and visitors on one page, built for the agency\'s own clients.' },
+        { year: '2024', title: 'Open to everyone', body: 'The Starter plan made one site free, for good.' },
+        { year: '2025', title: 'Status pages', body: 'A public page per site, on the site\'s own domain.' },
+        { year: '2026', title: 'Flightdeck 2.0', body: 'Alerts in Slack, monthly reports for clients, and checks from twelve regions.' },
+      ],
     },
   },
 
-  /** The Contact page (views/ContactView.astro): Rocket 2.7's text. */
+  /** The Contact page (views/ContactView.astro): the form beside the other
+   *  channels. One person answers, so it never says "we". */
   contact: {
     hero: {
-      badge: 'Start a project',
-      title: 'Tell me about your new project',
-      description: "I'd love to hear from you. Send a message with the form below, or reach out on one of the other channels below.",
+      badge: 'Contact',
+      title: 'Ask a question',
+      description: 'About the plans, a trial for your agency, or anything else. Send a message and you\'ll get an answer within one working day.',
     },
     form: {
-      title: 'Project details',
+      title: 'Your message',
       submit: 'Send message',
-      success: "Thanks, your message is on its way. I'll get back to you within one working day.",
+      success: 'Thanks, your message is on its way. You\'ll get an answer within one working day.',
       nameLabel: 'Your name',
       emailLabel: 'Email address',
       namePlaceholder: 'Jane Doe',
       emailPlaceholder: 'jane@example.com',
-      subjectPlaceholder: 'A new website',
-      messagePlaceholder: 'Tell me about your project…',
+      subjectPlaceholder: 'A question about the plans',
+      messagePlaceholder: 'What would you like to know?',
     },
     map: {
       ariaLabel: 'Map showing {name} location',
-      placeholderTitle: 'Our location',
+      placeholderTitle: 'Location',
     },
     other: {
       title: 'Other channels',
-      lead: 'Prefer a direct channel? Pick whichever works best.',
+      lead: 'Prefer email or GitHub? Pick whichever works best.',
       email: 'Email',
-      emailNote: 'Drop me a line',
+      emailNote: 'For anything',
       socialNote: 'Follow along',
       github: 'GitHub',
       linkedin: 'LinkedIn',
+      hours: 'Answers within one working day, Monday to Friday',
     },
   },
   // The search page's line and its field: the whole site, not only articles.

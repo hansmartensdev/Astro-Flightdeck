@@ -5,15 +5,13 @@
  * The call to action at the foot of every page: the closing band (the
  * site's colour, glows, grid and grain) with a heading, a line and two
  * buttons, all centred. Text comes from `closingContact` in the translations: the first
- * button goes to contact, the second to the projects (or the blog when
- * projects are off).
+ * button goes to Pricing, the second to Contact.
  *
- * Astro Rocket: a page can pass its own words and links (2.7's pages each
- * had their own closing); what it leaves out comes from the translations.
+ * A page can pass its own words and links; what it leaves out comes from
+ * the translations.
  */
 import ClosingBand from '@/components/fx/ClosingBand.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
 interface Props {
@@ -31,11 +29,11 @@ const t = useTranslations(locale);
 const k = 'closingContact';
 const primary = own.primary ?? {
   label: t(`${k}.primary`),
-  href: localizeRoute('contact', locale),
+  href: localizeRoute('pricing', locale),
 };
 const secondary = own.secondary === false ? undefined : own.secondary ?? {
-  label: t(aurora.projects ? `${k}.secondary` : `${k}.blog`),
-  href: localizeRoute(aurora.projects ? 'projects' : 'blog', locale),
+  label: t(`${k}.secondary`),
+  href: localizeRoute('contact', locale),
 };
 ---
 

@@ -6,21 +6,16 @@ import type { SiteStrings } from './en';
 
 const fr: SiteStrings = {
   site: {
-    tagline: 'Changelogs et feuilles de route pour les équipes logicielles',
+    tagline: 'Disponibilité, vitesse et visiteurs de vos sites',
   },
   meta: {
-    portfolio: {
-      title: 'Thème Astro 7 gratuit et open source',
-      description: 'Un thème de démarrage Astro 7 gratuit et ultrarapide pour tout construire.',
-    },
     newsletter: {
       title: 'Confirmez votre abonnement',
       description: 'Confirmez que vous souhaitez recevoir les nouveaux articles par e-mail.',
     },
     contact: {
       title: 'Contact',
-      description:
-        'Vous démarrez quelque chose de nouveau ? Parlez-moi de votre projet et je vous réponds sous un jour ouvré.',
+      description: "Des questions sur Flightdeck, ses formules ou un essai pour votre agence ? Envoyez un message et recevez une réponse sous un jour ouvré.",
     },
     home: {
       title: 'Disponibilité, vitesse et visites de vos sites',
@@ -463,125 +458,11 @@ const fr: SiteStrings = {
   },
 
   closingContact: {
-    eyebrow: 'Discutons',
-    title: 'Parlons de ce dont vous avez besoin',
-    lead: 'Le premier entretien est gratuit et informatif, sans engagement. Et de la première conversation à la livraison finale, vous traitez avec moi.',
-    primary: 'Envoyer un message',
-    secondary: 'Voir les projets',
-    blog: 'Lire le blog',
-  },
-  portfolio: {
-    hero: {
-      badge: 'Disponible pour de nouveaux projets',
-      role: 'Designer & développeur web',
-      lead: "Je conçois et réalise des sites web rapides et accessibles avec Astro, du premier croquis jusqu'à la mise en ligne.",
-      primary: 'Voir mes réalisations',
-      secondary: 'Me contacter',
-    },
-    ticker: {
-      p1: 'Astro',
-      p2: 'Tailwind CSS',
-      p3: 'TypeScript',
-      p4: 'React',
-      p5: 'GitHub',
-      p6: 'Vercel',
-      p7: 'Claude',
-    },
-    services: {
-      eyebrow: 'Ce que je fais',
-      title: 'Concevoir, développer, optimiser',
-      lead: 'Chaque projet comprend les trois services.',
-      learnMore: 'En savoir plus',
-      items: [
-        {
-          icon: 'layout',
-          title: 'Design web',
-          body: 'Des interfaces qui vont de soi. Des mises en page pensées pour votre contenu, votre marque et la façon dont on lit sur un écran.',
-        },
-        {
-          icon: 'code',
-          title: 'Développement web',
-          body: 'Des sites faits pour durer. Astro, Tailwind et une architecture propre : rapides dès le premier jour, faciles à maintenir au 500e jour.',
-        },
-        {
-          icon: 'trending-up',
-          title: 'Optimisation web',
-          body: 'SEO, Core Web Vitals et accessibilité, intégrés dès le premier jour pour que votre site soit bien classé, se charge bien et fonctionne pour chaque visiteur.',
-        },
-      ],
-    },
-    workWithMe: {
-      eyebrow: 'Travaillons ensemble',
-      title: 'Construisons votre site web',
-      lead: 'Ce que vous obtenez quand nous travaillons ensemble.',
-      cta: 'Lire ma page de services',
-      items: [
-        {
-          icon: 'palette',
-          title: 'Un design sur mesure',
-          body: 'Conçu autour de votre activité, de votre contenu et de vos clients.',
-        },
-        {
-          icon: 'zap',
-          title: 'Un site ultrarapide',
-          body: "Des pages qui s'ouvrent instantanément, sur tous les téléphones et toutes les connexions.",
-        },
-        {
-          icon: 'search',
-          title: "Trouvé par Google et l'IA",
-          body: 'Chaque page est construite pour que les moteurs de recherche et les assistants IA la lisent correctement et que vos clients vous trouvent.',
-        },
-        {
-          icon: 'shield-check',
-          title: 'Zéro maintenance',
-          body: 'Tenu à jour et sécurisé grâce au forfait de maintenance, pour que vous puissiez vous concentrer sur votre activité.',
-        },
-      ],
-    },
-    work: {
-      eyebrow: 'Sélection de travaux',
-      title: "Projets que j'ai réalisés",
-      all: 'Voir tous les projets',
-    },
-    quotes: {
-      eyebrow: 'Témoignages',
-      title: "Ce qu'en disent les clients",
-      items: [
-        {
-          quote:
-            'Le nouveau site a été lancé dans les délais et a atteint tous les objectifs que nous avions fixés. Les performances se sont nettement améliorées : les temps de chargement ont baissé et les retours de nos clients ont été très largement positifs.',
-          name: 'Alex Morgan',
-          role: 'Fondateur, Bright Studio',
-          label: 'Bright Studio',
-        },
-        {
-          quote:
-            'Simple, de la première conversation à la livraison finale. Les bonnes questions ont été posées, nous avons été tenus informés tout au long du projet, et le résultat a dépassé ce que nous imaginions. Je le recommande sans hésiter.',
-          name: 'Sarah Chen',
-          role: 'PDG, Luma Agency',
-          label: 'Luma Agency',
-        },
-      ],
-    },
-    about: {
-      eyebrow: 'À propos de moi',
-      title: 'Designer, développeur',
-      titleHighlight: 'et blogueur.',
-      body: "Seize ans d'expérience concrète, basé à Amsterdam et disponible pour des clients du monde entier. Je travaille avec Astro parce qu'il correspond à ma vision du web : léger, réfléchi et fait pour durer.",
-      body2: 'Sur le blog, je partage les idées et les choix qui façonnent mon travail.',
-      more: 'En savoir plus sur moi',
-      statsIntro: 'Quelques mots sur moi.',
-      years: '16',
-      yearsLabel: "ans d'expérience",
-      astro: 'Je construis avec Astro',
-      worldwide: 'Je travaille dans le monde entier',
-      basedIn: 'Basé à Amsterdam',
-    },
-    posts: {
-      eyebrow: 'Du blog',
-      title: 'À la une',
-      all: 'Voir tous les articles',
-    },
+    eyebrow: "Commencez aujourd'hui",
+    title: 'Votre premier site est gratuit',
+    lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs. Sans carte bancaire.',
+    primary: 'Commencer gratuitement',
+    secondary: 'Poser une question',
   },
   projectsPage: {
     readMore: 'Voir le projet',
@@ -688,77 +569,80 @@ const fr: SiteStrings = {
     },
   },
   about: {
-    title: 'À propos de moi',
-    description: "Qui je suis, comment je travaille et les outils que j'utilise.",
+    title: 'À propos',
+    description: "Pourquoi Flightdeck existe, les principes qu'il suit et comment il a grandi.",
     hero: {
-      badge: 'À propos de moi',
-      lead: 'Je conçois et réalise des sites web pour des petites entreprises et des indépendants, depuis Amsterdam, pour des clients partout.',
+      badge: 'À propos de Flightdeck',
+      line1: 'Fait par des gens qui',
+      line2: "s'occupent de sites web",
+      lead: "Flightdeck est né comme l'outil dont une petite agence web avait besoin pour les sites de ses clients. Aujourd'hui, il surveille les sites d'équipes de toutes tailles.",
     },
-    who: {
-      eyebrow: 'Qui je suis',
-      title: 'Seize ans à construire pour le web',
+    story: {
+      eyebrow: "L'histoire",
+      title: 'Trois outils sur une seule page',
       body: [
-        "Je conçois et réalise des sites web depuis seize ans. Aujourd'hui, je les construis avec Astro, Tailwind CSS et TypeScript, les outils avec lesquels ce site est fait.",
-        "Je travaille seul : vous parlez donc à la personne qui fait le travail, de la première conversation jusqu'à la mise en ligne de votre site.",
-        'Je suis basé à Amsterdam et je travaille avec des clients du monde entier, par email, téléphone et visio.',
+        "En 2023, une petite agence s'occupait de quarante sites clients avec trois outils : un pour la disponibilité, un pour la vitesse et un pour les visiteurs. Un site en panne voulait dire vérifier les trois.",
+        "Flightdeck les a mis côte à côte, par site et par client, et a envoyé une seule alerte avec tout dedans. Les clients de l'agence l'ont ensuite demandé à leur tour.",
+        "Aujourd'hui, Flightdeck vérifie les sites depuis douze régions, héberge ses données dans l'UE et compte les visiteurs sans cookies.",
+      ],
+      factsIntro: 'Flightdeck en chiffres',
+      facts: [
+        { value: '12', label: 'Régions qui vérifient vos sites' },
+        { value: '30', label: 'Secondes entre deux vérifications' },
+        { icon: 'server', label: "Données hébergées dans l'UE" },
+        { icon: 'cookie', label: 'Ni cookies ni bandeau' },
       ],
     },
-    how: {
-      eyebrow: 'Comment je travaille',
-      title: 'Ce que chaque site que je réalise obtient',
+    values: {
+      eyebrow: 'Ses principes',
+      title: 'Trois règles pour chaque fonction',
       items: [
-        {
-          icon: 'zap',
-          title: 'Des pages rapides',
-          body: "Les pages se chargent vite sur tous les téléphones et toutes les connexions. Je n'ajoute de scripts que si une page en a besoin, et je vérifie chaque site avec Lighthouse.",
-        },
-        {
-          icon: 'users',
-          title: 'Fait pour tout le monde',
-          body: "Un texte lisible, des boutons faciles à atteindre et des pages qui fonctionnent au clavier ou avec un lecteur d'écran.",
-        },
-        {
-          icon: 'wrench',
-          title: 'Facile à entretenir',
-          body: 'Un code propre sur Astro 7 et Tailwind CSS 4, pour que le site soit facile à modifier et à tenir à jour.',
-        },
+        { icon: 'bell-off', title: 'Des alertes calmes', body: "Une alerte ne part que lorsque deux régions confirment qu'un site est en panne : un réseau lent ne réveille jamais personne la nuit." },
+        { icon: 'shield-check', title: 'La vie privée des visiteurs', body: "Les visiteurs sont comptés sans cookies et sans conserver leurs adresses : un site n'a pas besoin de bandeau de cookies pour cela." },
+        { icon: 'download', title: 'Vos données restent à vous', body: 'Chaque vérification et chaque visite se téléchargent en CSV, et supprimer un compte supprime ses données.' },
       ],
     },
-    tools: {
-      eyebrow: "Les outils que j'utilise",
-      title: 'Les outils derrière mon travail',
+    timeline: {
+      eyebrow: 'Parcours',
+      title: 'Comment Flightdeck a grandi',
+      items: [
+        { year: '2023', title: 'Une agence, quarante sites', body: "Disponibilité, vitesse et visiteurs sur une page, faite pour les clients de l'agence." },
+        { year: '2024', title: 'Ouvert à tous', body: 'La formule Starter a rendu un site gratuit, pour toujours.' },
+        { year: '2025', title: 'Pages de statut', body: 'Une page publique par site, sur le domaine du site.' },
+        { year: '2026', title: 'Flightdeck 2.0', body: 'Des alertes dans Slack, des rapports mensuels pour les clients et des vérifications depuis douze régions.' },
+      ],
     },
   },
   contact: {
     hero: {
-      badge: 'Démarrer un projet',
-      title: 'Parlez-moi de votre nouveau projet',
-      description:
-        "J'aimerais avoir de vos nouvelles. Envoyez un message avec le formulaire ci-dessous, ou contactez-moi par l'un des autres canaux.",
+      badge: 'Contact',
+      title: 'Posez une question',
+      description: "Sur les formules, un essai pour votre agence ou autre chose. Envoyez un message et vous recevrez une réponse sous un jour ouvré.",
     },
     form: {
-      title: 'Détails du projet',
+      title: 'Votre message',
       submit: 'Envoyer le message',
-      success: 'Merci, votre message est en route. Je vous réponds sous un jour ouvré.',
+      success: 'Merci, votre message est parti. Vous recevrez une réponse sous un jour ouvré.',
       nameLabel: 'Votre nom',
       emailLabel: 'Adresse e-mail',
-      namePlaceholder: 'Marie Dupont',
-      emailPlaceholder: 'claire@exemple.fr',
-      subjectPlaceholder: 'Un nouveau site web',
-      messagePlaceholder: 'Parlez-moi de votre projet…',
+      namePlaceholder: 'Jeanne Dupont',
+      emailPlaceholder: 'jeanne@exemple.fr',
+      subjectPlaceholder: 'Une question sur les formules',
+      messagePlaceholder: 'Que voulez-vous savoir ?',
     },
     map: {
       ariaLabel: "Carte indiquant l'emplacement de {name}",
-      placeholderTitle: 'Où nous trouver',
+      placeholderTitle: 'Emplacement',
     },
     other: {
       title: 'Autres canaux',
-      lead: 'Vous préférez un contact direct ? Choisissez ce qui vous convient le mieux.',
+      lead: "Vous préférez l'e-mail ou GitHub ? Choisissez ce qui vous convient.",
       email: 'E-mail',
-      emailNote: 'Écrivez-moi',
-      socialNote: 'Suivez-moi',
+      emailNote: 'Pour toute question',
+      socialNote: 'Suivre les nouveautés',
       github: 'GitHub',
       linkedin: 'LinkedIn',
+      hours: 'Réponse sous un jour ouvré, du lundi au vendredi',
     },
   },
   // The search page's line and its field: the whole site, not only articles.

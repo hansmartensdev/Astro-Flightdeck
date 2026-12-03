@@ -46,8 +46,8 @@ export const routes = {
   privacy: { path: 'privacy', slugs: slugs({ es: 'privacidad', fr: 'confidentialite', nl: 'privacy' }) },
   search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
   // The docs and the components page, when aurora.config.mjs → docs and
-  // showcase are on. English only, and not in the header's menu: the footer
-  // and the announcement bar link to them.
+  // showcase are on. English only. The docs are in the header's menu, the
+  // footer and the announcement bar; the components page in the footer.
   ...(aurora.docs ? { docs: { path: 'docs', localized: false } } : {}),
   ...(aurora.showcase ? { components: { path: 'components', localized: false } } : {}),
 } satisfies Record<string, RouteDefinition>;
@@ -108,8 +108,8 @@ export const headerConfig: {
       target: '_blank',
     },
   ],
-  // Home first. The phone menu (site/MobileMenu.astro) adds its own Home.
-  // Features, a section of the SaaS homepage, is in the footer.
+  // No Home in the header: the logo leads home. The phone menu
+  // (site/MobileMenu.astro) adds its own Home, About and Contact.
   extraNav: [],
 };
 

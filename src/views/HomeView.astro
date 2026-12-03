@@ -75,7 +75,7 @@ const docs = aurora.docs ? localizeRoute('docs', locale) : localizePath('/blog/'
 
 <LandingLayout title={t('meta.home.title')} description={t('meta.home.description')}>
   {/* ---------- Hero, with the dashboard under the buttons ---------- */}
-  <RocketHero grid={false} badge={t('home.hero.badge')} pulse lines={[t('home.hero.line1'), t('home.hero.line2')]} lead={t('home.hero.lead')}>
+  <RocketHero badge={t('home.hero.badge')} pulse lines={[t('home.hero.line1'), t('home.hero.line2')]} lead={t('home.hero.lead')}>
     <div slot="actions" class="fd-hero-actions">
       <Button size="lg" href={pricing} leadingIcon="rocket" trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
       <Button size="lg" variant="secondary" class="fd-hero-secondary" href={`${localizeRoute('home', locale)}#how-it-works`} leadingIcon="play" trailingIcon="arrow-right">{t('home.hero.secondary')}</Button>

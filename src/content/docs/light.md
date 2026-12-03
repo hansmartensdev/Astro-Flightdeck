@@ -1,6 +1,6 @@
 ---
 title: The page, the cards and the animations
-description: The calm page, the hero, the buttons, the cards and Astro Rocket's animations.
+description: The calm page, the hero, the buttons, the cards and the animations.
 group: The theme
 order: 1
 ---
@@ -9,7 +9,7 @@ order: 1
 
 Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, with a grid of fine lines that shows only in the middle on a desktop (the homepage's hero has no grid: `grid={false}` on `RocketHero`); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
+Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, with a grid of fine lines that shows only in the middle on a desktop, on every page, the homepage too (`grid={false}` on `RocketHero` removes it); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`). On the homepage, the dashboard picture (`src/components/saas/AppMock.astro`) sits in the hero under the buttons.
 
 ## No lines between the parts
 
@@ -31,7 +31,7 @@ The covers the theme draws for posts and projects (`src/components/fx/ProjectCov
 
 ## The animations
 
-The animations are Astro Rocket 2.7's, in `src/components/fx/Motion.astro`:
+The animations are in `src/components/fx/Motion.astro`:
 
 - when a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
 - below the hero, every piece of a page rises into view as it's scrolled to, once: each heading, paragraph, list and picture of a post or project, each card and tile, each link and line. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the first screen rises in just after the hero.
