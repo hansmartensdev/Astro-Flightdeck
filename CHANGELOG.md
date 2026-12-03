@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+---
+
+## 1.0.0
+
+The first version of Astro Flightdeck, a theme for a software product, made from Astro Rocket 3.0.
+
+### Added
+
+- **A product homepage:** a hero with a dashboard drawn in HTML and CSS (`AppMock`), a row of customer names, the features as a bento grid of six cards, each with a small picture (`Bento`), a section about alerts, three steps, figures that count up, the plans (`Plans`), quotes, questions (`Faq`) and a closing band.
+- **A pricing page** at `/pricing/`: the plans with a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band.
+- **Questions with structured data:** `Faq` adds `FAQPage` for search engines.
+- **Blue as the default colour,** Tailwind CSS's blue scale (v4). Violet and Emerald stay as the other two.
+- **A gauge as the theme's mark:** the logo badge and the favicon show Lucide's gauge while the site is called Astro Flightdeck, and the first letter of your own name once you change it.
+- **The demo's words in four languages:** English, Spanish, French and Dutch.
+
+### Changed from Astro Rocket
+
+- The header's menu is Features, Pricing, Docs and Blog, with a "Start free" button; About and Contact are in the footer and the phone menu.
+- The footer's columns are Product and More.
+- Projects are off in the demo (`projects: false`).
+- The demo posts describe Astro Flightdeck.
+
+### Removed
+
+- Astro Rocket's freelancer homepage (`PortfolioHomeView`) and the Services page.
+- Astro Rocket 2.7's old addresses in `src/config/redirects.mjs`.
