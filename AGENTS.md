@@ -10,6 +10,12 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ## Project notes
 
+### Working with Hans
+
+- When you give Hans a choice, write each option's name large on its own picture and use the same name in your message, so he knows which picture is which choice. Never call options A, B or C.
+- Before you show Hans anything, compare it on screen with the theme or page it has to match.
+- Tell Hans about every change he'll see before he sees it, including one that's part of an agreed plan, so he doesn't take it for a mistake.
+
 ### What the site is
 
 - The demo is the website of a made-up product, "Flightdeck", which watches websites for uptime, speed and visitors. Its companies (Northwind, Lumora, Peakline, Fernhill, Harbour, Quanta), people, quotes, prices and figures are examples, and the README says so. A user puts their own name in `site.config.ts` and changes the text. Demo text states plain facts about the product; it doesn't sell the theme. Keep it that way.
