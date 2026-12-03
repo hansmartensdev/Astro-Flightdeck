@@ -39,7 +39,7 @@ The parts these two pages share are in `src/components/saas/`:
 
 The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
-The closing band at the foot of the other pages takes its words from `closingContact`; the blog, its posts and the customer stories pass their own.
+The call to action at the foot of the other pages takes its words from `closingContact`: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). The homepage, pricing, the blog, its posts and the customer stories pass their own heading, line and buttons; the blog's has no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`).
 
 ## How a page is built
 

@@ -290,7 +290,7 @@ const es: SiteStrings = {
     closing: {
       eyebrow: 'Empieza hoy',
       title: 'Tus sitios, vigilados mientras duermes',
-      lead: 'Gratis para un sitio. Listo en cinco minutos.',
+      lead: 'Flightdeck comprueba tus sitios desde doce regiones y te avisa en cuanto uno falla.',
       primary: 'Empieza gratis',
       secondary: 'Lee la documentación',
     },
@@ -368,7 +368,7 @@ const es: SiteStrings = {
     closing: {
       eyebrow: '¿Aún no lo tienes claro?',
       title: 'Prueba Team gratis 14 días',
-      lead: 'Sin tarjeta. Al terminar, elige un plan o quédate en Starter.',
+      lead: 'Todas las funciones de Team durante 14 días. Al terminar, elige un plan o quédate en Starter.',
       primary: 'Empezar la prueba',
       secondary: 'Haz una pregunta',
     },
@@ -458,9 +458,19 @@ const es: SiteStrings = {
   closingContact: {
     eyebrow: 'Empieza hoy',
     title: 'Tu primer sitio es gratis',
-    lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas. Sin tarjeta.',
+    lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas.',
     primary: 'Empieza gratis',
     secondary: 'Haz una pregunta',
+    points: ['Gratis para un sitio', 'Sin tarjeta', 'Listo en cinco minutos'],
+    panel: {
+      status: 'Todo funciona',
+      period: 'Últimos 30 días',
+      sites: [
+        { name: 'northwind.io', uptime: '100%' },
+        { name: 'api.northwind.io', uptime: '99.98%' },
+        { name: 'shop.northwind.io', uptime: '99.99%' },
+      ],
+    },
   },
   projectsPage: {
     readMore: 'Leer la historia',
@@ -504,13 +514,13 @@ const es: SiteStrings = {
     cta: {
       badge: 'Empieza hoy',
       heading: 'Tu primer sitio es gratis',
-      lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas. Sin tarjeta.',
+      lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas.',
       primary: 'Empieza gratis',
       secondary: 'Haz una pregunta',
     },
     closing: {
       heading: 'Tu primer sitio es gratis',
-      lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas. Sin tarjeta.',
+      lead: 'Añade un sitio en un minuto y ve su disponibilidad, su velocidad y sus visitas.',
     },
     categories: {
       all: 'Todas',

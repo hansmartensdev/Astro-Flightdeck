@@ -209,6 +209,8 @@ const postSchema = createBlogPostSchema({
     lead={t('blogPage.cta.lead')}
     primary={{ label: t('blogPage.cta.button'), href: localizePath('/blog/getting-started-with-astro-flightdeck/', locale) }}
     secondary={false}
+    points={[]}
+    panel={false}
   />
   {/* Share, floating at the bottom of the screen while reading, as on
       hansmartens.dev. Outside the sections: each section is a layer of its
