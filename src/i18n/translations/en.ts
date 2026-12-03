@@ -318,7 +318,7 @@ const en = {
     closing: {
       eyebrow: 'Start today',
       title: 'Your sites, watched while you sleep',
-      lead: 'Free for one site. Set up in five minutes.',
+      lead: 'Flightdeck checks your sites from twelve regions and tells you the moment one breaks.',
       primary: 'Start free',
       secondary: 'Read the docs',
     },
@@ -398,7 +398,7 @@ const en = {
     closing: {
       eyebrow: 'Not sure yet?',
       title: 'Try Team free for 14 days',
-      lead: 'No card needed. At the end, choose a plan or stay on Starter.',
+      lead: 'Every feature of Team for 14 days. At the end, choose a plan or stay on Starter.',
       primary: 'Start the trial',
       secondary: 'Ask a question',
     },
@@ -490,9 +490,22 @@ const en = {
   closingContact: {
     eyebrow: 'Start today',
     title: 'Your first site is free',
-    lead: 'Add a site in a minute and see its uptime, speed and visitors. No card needed.',
+    lead: 'Add a site in a minute and see its uptime, speed and visitors.',
     primary: 'Start free',
     secondary: 'Ask a question',
+    /** Three short points under the buttons. */
+    points: ['Free for one site', 'No card needed', 'Set up in five minutes'],
+    /** The status panel beside the text (decorative): the demo's sites and
+     *  their uptime, as on the homepage's dashboard. */
+    panel: {
+      status: 'All checks passing',
+      period: 'Last 30 days',
+      sites: [
+        { name: 'northwind.io', uptime: '100%' },
+        { name: 'api.northwind.io', uptime: '99.98%' },
+        { name: 'shop.northwind.io', uptime: '99.99%' },
+      ],
+    },
   },
 
   /** The projects overview and a project's page (views/ProjectsIndexView.astro,
@@ -539,13 +552,13 @@ const en = {
     cta: {
       badge: 'Start today',
       heading: 'Your first site is free',
-      lead: 'Add a site in a minute and see its uptime, speed and visitors. No card needed.',
+      lead: 'Add a site in a minute and see its uptime, speed and visitors.',
       primary: 'Start free',
       secondary: 'Ask a question',
     },
     closing: {
       heading: 'Your first site is free',
-      lead: 'Add a site in a minute and see its uptime, speed and visitors. No card needed.',
+      lead: 'Add a site in a minute and see its uptime, speed and visitors.',
     },
     categories: {
       all: 'All',

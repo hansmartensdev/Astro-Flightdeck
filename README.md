@@ -27,6 +27,7 @@ Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/As
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
 - **70 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
+- **Geist and Geist Mono** by Vercel, served from the site itself.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, share images made at build time, structured data and a sitemap.
 
 ## Getting started

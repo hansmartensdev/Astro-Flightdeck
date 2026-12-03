@@ -331,7 +331,7 @@ const nl: SiteStrings & UIStrings = {
     closing: {
       eyebrow: 'Begin vandaag',
       title: 'Je sites bewaakt terwijl je slaapt',
-      lead: 'Gratis voor één site. In vijf minuten klaar.',
+      lead: 'Flightdeck controleert je sites vanuit twaalf regio\'s en laat je meteen weten als er een uitvalt.',
       primary: 'Begin gratis',
       secondary: 'Lees de docs',
     },
@@ -409,7 +409,7 @@ const nl: SiteStrings & UIStrings = {
     closing: {
       eyebrow: 'Twijfel je nog?',
       title: 'Probeer Team 14 dagen gratis',
-      lead: 'Geen creditcard nodig. Kies daarna een abonnement of blijf op Starter.',
+      lead: 'Alle functies van Team, 14 dagen lang. Kies daarna een abonnement of blijf op Starter.',
       primary: 'Begin de proefperiode',
       secondary: 'Stel een vraag',
     },
@@ -499,9 +499,19 @@ const nl: SiteStrings & UIStrings = {
   closingContact: {
     eyebrow: 'Begin vandaag',
     title: 'Je eerste site is gratis',
-    lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers. Geen creditcard nodig.',
+    lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
     primary: 'Gratis beginnen',
     secondary: 'Stel een vraag',
+    points: ['Gratis voor één site', 'Geen creditcard nodig', 'In vijf minuten klaar'],
+    panel: {
+      status: 'Alles werkt',
+      period: 'Laatste 30 dagen',
+      sites: [
+        { name: 'northwind.io', uptime: '100%' },
+        { name: 'api.northwind.io', uptime: '99.98%' },
+        { name: 'shop.northwind.io', uptime: '99.99%' },
+      ],
+    },
   },
   projectsPage: {
     readMore: 'Lees het verhaal',
@@ -545,13 +555,13 @@ const nl: SiteStrings & UIStrings = {
     cta: {
       badge: 'Begin vandaag',
       heading: 'Je eerste site is gratis',
-      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers. Geen creditcard nodig.',
+      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
       primary: 'Gratis beginnen',
       secondary: 'Stel een vraag',
     },
     closing: {
       heading: 'Je eerste site is gratis',
-      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers. Geen creditcard nodig.',
+      lead: 'Voeg in een minuut een site toe en zie de uptime, de snelheid en de bezoekers.',
     },
     categories: {
       all: 'Alle',

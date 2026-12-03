@@ -26,7 +26,8 @@ The first version of Astro Flightdeck, a theme for a software product, made from
 - Projects are customer stories at `/customers/` (Clientes, Clients, Klanten): six example stories in three categories, Agency, Online shop and Software, each with Before, What changed and The result. Astro Rocket's demo projects and their screenshots are gone.
 - The demo posts describe Astro Flightdeck.
 - About tells the product's story: its figures, the rules it holds to and a timeline. Contact asks for a question about the plans or a trial.
-- The closing band says "Your first site is free", with buttons to Pricing and Contact.
+- The call to action before the footer is an inset card with the grid, a light rim, three short points and a status panel of the demo's sites with their uptime; it says "Your first site is free", with buttons to Pricing and Contact.
+- Geist for text and headings and Geist Mono for code, in place of Astro Rocket's Manrope, Outfit and JetBrains Mono; the share images and the favicon's letter use Geist too.
 - The homepage's hero has the grid of fine lines too, like every other page.
 - The docs describe Astro Flightdeck.
 

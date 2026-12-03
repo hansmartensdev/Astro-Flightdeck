@@ -11,9 +11,15 @@
  * Contrast: the lightest the panel gets is the brand's 600 step, where the
  * muted text (--band-muted) still has 4.5:1 or more.
  */
+
+interface Props {
+  /** Extra classes on the band, such as a radius for an inset card. */
+  class?: string;
+}
+const { class: cls } = Astro.props;
 ---
 
-<div class="fx-band">
+<div class:list={['fx-band', cls]}>
   <div class="fx-band__grain" aria-hidden="true"></div>
   <div class="fx-band__content">
     <slot />

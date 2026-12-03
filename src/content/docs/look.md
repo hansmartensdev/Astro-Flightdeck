@@ -13,13 +13,13 @@ Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 
-The hero, the closing band and the footer stay dark in light mode too. The footer has dark mode's dark blue-grey and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
+The hero, the call to action before the footer and the footer stay dark in light mode too. The footer has dark mode's dark blue-grey and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
 
 ## The fonts
 
-Astro Flightdeck uses Manrope for text, Outfit for headings and JetBrains Mono for code, served from the site itself. They're registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/default.css` maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
+Astro Flightdeck uses [Geist](https://vercel.com/font) for text and headings and Geist Mono for code, served from the site itself. They're registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/midnight.css`, the theme `src/styles/theme.css` loads, maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
 
-For another font: install its `@fontsource-variable` package, register it in `astro.config.mjs`, and point the theme variable at it. Don't `@import` font CSS.
+For another font: install its `@fontsource-variable` package, register it in `astro.config.mjs`, and point the theme variable at it. Don't `@import` font CSS. The share images use Geist too, from `@fontsource/geist` (`integrations/og-images.mjs`), and the favicon's letter is drawn from a Geist subset in `src/lib/favicon/font-data.ts`; change those with the font.
 
 ## The logo
 

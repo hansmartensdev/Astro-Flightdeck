@@ -47,13 +47,13 @@ const {
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
-// Every family registered in astro.config.mjs. The first two are preloaded:
-// the body font and the heading font (Manrope and Outfit), both used above
-// the fold. Without the preload the heading font was found only once the CSS
-// was read, the longest chain on a phone in Lighthouse.
+// Every family registered in astro.config.mjs. The first is preloaded: Geist,
+// the body and heading font, used above the fold. Without the preload the
+// heading font was found only once the CSS was read, the longest chain on a
+// phone in Lighthouse. Geist Mono (second) is used further down, so it isn't.
 const fontVariables = Object.keys(fontData) as (keyof typeof fontData)[];
 const preloadFonts = fontVariables
-  .slice(0, 2)
+  .slice(0, 1)
   .map((v) => fontData[v]?.[0]?.src[0]?.url)
   .filter((url): url is string => Boolean(url));
 const xDefault = alternates.find((a) => a.locale === defaultLocale);

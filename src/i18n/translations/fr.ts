@@ -292,7 +292,7 @@ const fr: SiteStrings = {
     closing: {
       eyebrow: "Commencez aujourd'hui",
       title: 'Vos sites surveillés pendant que vous dormez',
-      lead: 'Gratuit pour un site. Prêt en cinq minutes.',
+      lead: 'Flightdeck vérifie vos sites depuis douze régions et vous prévient dès que l\'un d\'eux tombe.',
       primary: 'Commencer gratuitement',
       secondary: 'Lire la documentation',
     },
@@ -370,7 +370,7 @@ const fr: SiteStrings = {
     closing: {
       eyebrow: 'Pas encore sûr ?',
       title: 'Essayez Team gratuitement pendant 14 jours',
-      lead: 'Sans carte bancaire. À la fin, choisissez une formule ou restez sur Starter.',
+      lead: 'Toutes les fonctions de Team pendant 14 jours. À la fin, choisissez une formule ou restez sur Starter.',
       primary: "Commencer l'essai",
       secondary: 'Poser une question',
     },
@@ -460,9 +460,19 @@ const fr: SiteStrings = {
   closingContact: {
     eyebrow: "Commencez aujourd'hui",
     title: 'Votre premier site est gratuit',
-    lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs. Sans carte bancaire.',
+    lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
     primary: 'Commencer gratuitement',
     secondary: 'Poser une question',
+    points: ['Gratuit pour un site', 'Sans carte bancaire', 'Prêt en cinq minutes'],
+    panel: {
+      status: 'Tout fonctionne',
+      period: '30 derniers jours',
+      sites: [
+        { name: 'northwind.io', uptime: '100%' },
+        { name: 'api.northwind.io', uptime: '99.98%' },
+        { name: 'shop.northwind.io', uptime: '99.99%' },
+      ],
+    },
   },
   projectsPage: {
     readMore: 'Lire l\'histoire',
@@ -506,13 +516,13 @@ const fr: SiteStrings = {
     cta: {
       badge: 'Commencez aujourd\'hui',
       heading: 'Votre premier site est gratuit',
-      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs. Sans carte bancaire.',
+      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
       primary: 'Commencer gratuitement',
       secondary: 'Poser une question',
     },
     closing: {
       heading: 'Votre premier site est gratuit',
-      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs. Sans carte bancaire.',
+      lead: 'Ajoutez un site en une minute et voyez sa disponibilité, sa vitesse et ses visiteurs.',
     },
     categories: {
       all: 'Tous',
