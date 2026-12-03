@@ -40,7 +40,7 @@ To use your own logo instead, set `letter: false` under `branding.logo` in `site
 
 ## The demo bar
 
-The bar above the header says the site is a demo of Astro Flightdeck. Switch it off in `src/config/aurora.config.mjs`:
+The bar above the header says the site is a demo of Astro Flightdeck. Switch it off in `src/config/theme.config.mjs`:
 
 ```js
 announcement: {
@@ -49,4 +49,4 @@ announcement: {
 
 ## Your posts
 
-The posts are in `src/content/blog/en/`. Projects, off in the demo, are in `src/content/projects/en/`; `projects: true` in `aurora.config.mjs` turns them on. [Writing Posts and Adding Projects](/blog/writing-posts-and-adding-projects/) explains their fields.
+The posts are in `src/content/blog/en/`. Projects, off in the demo, are in `src/content/projects/en/`; `projects: true` in `theme.config.mjs` turns them on. [Writing Posts and Adding Projects](/blog/writing-posts-and-adding-projects/) explains their fields.

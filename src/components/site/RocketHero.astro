@@ -4,16 +4,13 @@
  *
  * One hero for dark and light mode: it is always dark, in the site's colour.
  * The `dark` class gives everything inside it the dark-mode colours, also
- * when the rest of the page is light. In both modes it brings its own dark
- * ground with Aurora's moving light (its own canvas, drawn by
- * fx/LightField as in dark mode) and the dots, and ends in a straight edge
- * with a fine rim.
- * It looks the same in dark and light mode. Without a graphics chip, and in
- * Lighthouse, the two glows under the canvas are the light; they stand still,
- * since repainting them costs a phone without a chip too much.
+ * when the rest of the page is light. Its ground is a gradient in the
+ * site's colour (`ground`), with a grid of fine lines over it (`grid`), and
+ * it ends in a straight edge with a fine rim. Nothing in it moves but its
+ * parts sliding in.
  *
  * Its parts slide up one after another when the page opens (fx/Motion.astro,
- * with aurora.config.mjs → motion on). Scrolling away, the hero sinks back.
+ * with theme.config.mjs → motion on). Scrolling away, the hero sinks back.
  *
  * size 'full' fills the first screen (the homepage); 'page' is lower, for
  * the other pages. Buttons go in the `actions` slot; anything else, such as

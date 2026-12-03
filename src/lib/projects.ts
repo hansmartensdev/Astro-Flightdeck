@@ -1,9 +1,9 @@
 /**
- * Projects (the portfolio): the only place that maps a project to its URL.
- * Off when aurora.config.mjs → projects is false.
+ * The customer stories (the `projects` collection, at /customers/): the only place that maps a project to its URL.
+ * Off when theme.config.mjs → projects is false.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { defaultLocale, isValidLocale, type Locale } from '@/i18n/config';
 import { localizeRoute } from '@/i18n/paths';
 
@@ -27,7 +27,7 @@ export function getProjectUrl(entry: Project): string {
 /** Projects on one page of the overview; more make pages 2, 3… */
 export const PROJECTS_PER_PAGE = 12;
 
-/** The overview's page `n`: /projects, then /projects/page/2… */
+/** The overview's page `n`: /customers, then /customers/page/2… */
 export function getProjectsPageUrl(n: number, locale: Locale | string = defaultLocale): string {
   const base = localizeRoute('projects', locale);
   return n <= 1 ? base : `${base}/page/${n}`;
@@ -61,7 +61,7 @@ export function getProjectTags(projects: Project[]): { name: string; slug: strin
 
 /** The projects in one language, featured first, then by `order`. Empty when projects are off. */
 export async function getProjects(locale: Locale | string = defaultLocale): Promise<Project[]> {
-  if (!aurora.projects) return [];
+  if (!settings.projects) return [];
   const entries = await getCollection(
     'projects',
     (entry) => getProjectLocale(entry) === locale && (import.meta.env.PROD ? !entry.data.draft : true)
@@ -78,7 +78,7 @@ export type ProjectsRoute =
 /**
  * Every address under /projects for one language, for getStaticPaths: the
  * overview and its further pages, a page per tag, and a page per project.
- * `slug` is the part after /projects/ (undefined for the overview itself).
+ * `slug` is the part after /customers/ (undefined for the overview itself).
  */
 export async function getProjectsPaths(
   locale: Locale | string
@@ -102,9 +102,9 @@ export async function getProjectsPaths(
  *  one for its category, so every card and project page has one, as the
  *  posts do (post-tone.ts). */
 const categoryIcons: Record<Project['data']['category'], string> = {
-  website: 'globe',
-  product: 'package',
-  'open-source': 'code',
+  agency: 'briefcase',
+  shop: 'shopping-bag',
+  software: 'app-window',
 };
 export function projectIcon(project: Project): string {
   return project.data.icon ?? categoryIcons[project.data.category];

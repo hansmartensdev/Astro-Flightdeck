@@ -6,7 +6,7 @@
  * --brand-800 from theme.css, converted from oklch. If you change a scale
  * there, change its two values here too.
  *
- * Which colour the site uses is `color` in aurora.config.mjs.
+ * Which colour the site uses is `color` in theme.config.mjs.
  */
 export const colorHex = {
   blue: { 600: '#155dfc', 800: '#193cb8' },

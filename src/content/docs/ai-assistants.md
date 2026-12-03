@@ -5,7 +5,7 @@ group: The theme
 order: 6
 ---
 
-`AGENTS.md` and `.agents/velocity.md` tell an AI coding assistant where things are in Astro Rocket and which rules keep a change in line with the theme: the shared parts every page is built from, the light, the languages, the forms and the header. `CLAUDE.md` points Claude Code to them.
+`AGENTS.md` and `.agents/velocity.md` tell an AI coding assistant where things are in Astro Flightdeck and which rules keep a change in line with the theme: the shared parts every page is built from, the product's pages, the colours, the languages, the forms and the header. `CLAUDE.md` points Claude Code to them.
 
 The skills in `.agents/skills/` walk an assistant through common tasks:
 

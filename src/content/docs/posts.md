@@ -35,13 +35,15 @@ With an `image`, the post shows that picture instead of the drawn cover.
 
 ## The blog pages
 
-The blog shows the featured posts first, then all posts, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. A post has a table of contents beside the text (above it on a phone), share buttons, its tags, and related posts: those that share a tag with it. The blog has an RSS feed at `/rss.xml`.
+The blog shows the featured posts first, then all posts, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. A post has a table of contents beside the text (above it on a phone), share buttons, its tags, the newsletter signup and related posts: those that share a tag with it. The blog has an RSS feed at `/rss.xml`.
 
 The reading bar along the top of a post is `readingProgress` in the settings.
 
+The demo's five posts describe the theme. [Getting started with Astro Flightdeck](/blog/getting-started-with-astro-flightdeck/) is the one the blog's closing band links to; replace the posts with your own, and point that link in `src/views/BlogIndexView.astro` and `src/layouts/BlogLayout.astro` at a post of yours.
+
 ## Comments
 
-`comments` in `src/config/aurora.config.mjs` turns them on, from Giscus (on GitHub Discussions) or Artalk (on your own server):
+`comments` in `src/config/theme.config.mjs` turns them on, from Giscus (on GitHub Discussions) or Artalk (on your own server):
 
 ```js
 comments: {
@@ -51,4 +53,4 @@ comments: {
 },
 ```
 
-The values for Giscus come from [giscus.app](https://giscus.app). The comments load when a reader comes near them. Mention the provider on your privacy page; the demo's privacy text has a section for it.
+The values for Giscus come from [giscus.app](https://giscus.app). The comments load when a reader comes near them. With comments on, the privacy page adds a section about the provider.

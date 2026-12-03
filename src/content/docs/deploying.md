@@ -12,4 +12,4 @@ At your host, set:
 - `SITE_URL`, your site's address: the canonical links, the sitemap, the share images and the newsletter's confirmation link use it;
 - the Resend settings from [Forms](/docs/forms/).
 
-Before you publish, turn off what's for the theme's demo: `announcement.show`, `docs` and `showcase` in the settings, and check [what the demo makes up](/docs/pages-and-words/).
+Before you publish, turn off what's for the theme's demo: `showcase` in the settings, and `docs` unless you replace these pages with your product's own. Change or turn off the announcement bar (`announcement.show`), and replace [what the demo makes up](/docs/pages-and-words/): the product, its customers, quotes, figures and prices.

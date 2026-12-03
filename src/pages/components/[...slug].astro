@@ -7,13 +7,13 @@
  * description and example from component-registry.json (Specimen), then
  * the page sections from src/components/blocks/.
  *
- * Built when aurora.config.mjs → showcase is on, and always in `pnpm dev`,
+ * Built when theme.config.mjs → showcase is on, and always in `pnpm dev`,
  * so a site with showcase off still has the page while it's being built.
  * The groups and their order are in src/lib/showcase.ts.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Specimen from '@/components/site/Specimen.astro';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { showcaseGroups, showcaseCount } from '@/lib/showcase';
 
 // Form
@@ -84,7 +84,7 @@ import Timeline from '@/components/blocks/Timeline.astro';
 import Team from '@/components/blocks/Team.astro';
 
 export function getStaticPaths() {
-  return aurora.showcase || import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
+  return settings.showcase || import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
 }
 
 // LogoCloud's example: wordmarks drawn as SVG, so the demo ships no logo files.

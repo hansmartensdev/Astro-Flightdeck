@@ -9,12 +9,12 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 
 | Page | View | Words under |
 |------|------|-------------|
-| Homepage | `PortfolioHomeView.astro` | `portfolio` |
-| Services | `ServicesView.astro` | `servicesPage` |
-| Projects | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
+| Homepage | `HomeView.astro` | `home`, and the words in the feature cards' pictures under `bento` |
+| Pricing | `PricingView.astro` | `pricingPage`, and the plans under `plans` |
 | Blog | `BlogIndexView.astro`, and the post page in `src/layouts/BlogLayout.astro` | `blogPage` |
-| About | `AboutView.astro` | `about` |
-| Contact | `ContactView.astro` | `contact` |
+| Customer stories | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
+| About: the product's story | `AboutView.astro` | `about` |
+| Contact: the form and the ways to reach the team | `ContactView.astro` | `contact` |
 | Privacy | `PrivacyView.astro` | `privacy`, and the text in `src/i18n/privacy/<language>.astro` |
 | Newsletter confirmation | `NewsletterView.astro` | `newsletterPage` |
 | Search | `SearchView.astro` | `search` |
@@ -22,7 +22,24 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 
 `search` and `notFound` are Velocity's own words, in `src/i18n/ui.ts`. To change one, add the same key to your translations file: a key there wins over `ui.ts`.
 
-The band at the foot of the pages takes its words from `closingContact`; Services, Projects and the blog pass their own. The page titles and descriptions for search engines are under `meta`.
+The page titles and descriptions for search engines are under `meta`. The line under the logo in the footer is `home.footerTagline`.
+
+## The homepage and Pricing
+
+The homepage, from top to bottom: the hero with a picture of the product's dashboard under the buttons (`home.hero`, `home.mock`), a row of customer names (`home.logos`), the features (`home.features`, with the id `features` that the menu links to), a section about alerts (`home.alerts`), three steps (`home.steps`), figures that count up (`home.numbers`), the plans (`home.pricing`), quotes (`home.quotes`), questions (`home.faq`) and the closing band (`home.closing`).
+
+Pricing has the plans with a Monthly / Yearly switch, a table of what each plan includes (`pricingPage.compare`), the same questions as the homepage and its own closing band (`pricingPage.closing`). In the table, `'+'` shows a check and `'-'` a dash; anything else is shown as it is.
+
+The parts these two pages share are in `src/components/saas/`:
+
+- `AppMock`: the dashboard in the homepage's hero, drawn in HTML and CSS in the site's colour.
+- `Bento`: the features as six cards in three rows, each row with one wide card, and a small picture on every card.
+- `Plans`: the three plans, the middle one marked. The names, prices, lines and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it the cards show the monthly price.
+- `Faq`: the questions under `home.faq`, each on a card that opens, the first one open. It also sends them to search engines as `FAQPage` structured data.
+
+The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
+
+The closing band at the foot of the other pages takes its words from `closingContact`; the blog, its posts and the customer stories pass their own.
 
 ## How a page is built
 
@@ -37,14 +54,16 @@ They're in `src/components/site/`. For a new page, build from these rather than 
 
 ## What the demo makes up
 
-The demo is a freelancer called "Astro Rocket". Replace these with your own before you publish:
+The demo is the website of a made-up product, Flightdeck. Replace these with your own before you publish:
 
-- your name in `site.config.ts`, and the email address and profiles there;
-- the hero's line and badge on the homepage (`portfolio.hero`);
-- the facts beside "About me": the years, the city (`portfolio.about`), and the About page's text (`about`);
-- the quotes on the homepage, and the names under them (`portfolio.quotes`);
-- the Services page's texts, including the questions and answers (`servicesPage`);
-- the projects in `src/content/projects/` and the posts in `src/content/blog/`;
+- the name, email address and profiles in `site.config.ts`;
+- the hero's badge, heading, line and note (`home.hero`), and the dashboard's sites and figures (`home.mock`, `bento`);
+- the customer names (`home.logos`) and the quotes with the names under them (`home.quotes`);
+- the features, the alerts, the steps and the figures (`home.features`, `home.alerts`, `home.steps`, `home.numbers`);
+- the plans and their prices (`plans`), the table on Pricing (`pricingPage.compare`) and the questions and answers (`home.faq`);
+- the announcement bar (`announcement`);
+- the About and Contact pages' texts (`about`, `contact`);
+- the posts in `src/content/blog/`;
 - the privacy page's text, which describes the demo's forms and host.
 
-Show only real quotes and facts. Where you don't have one yet, leave it out rather than keep the demo's.
+Show only real customers, quotes, figures and prices. Where you don't have one yet, leave it out rather than keep the demo's.

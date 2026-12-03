@@ -1,7 +1,7 @@
 ---
 /**
  * ColorSwitch: the theme's three colours as round dots in the footer, for
- * a visitor to choose from (aurora.config.mjs → colorSwitch; the demo shows
+ * a visitor to choose from (theme.config.mjs → colorSwitch; the demo shows
  * it, a site of your own normally doesn't).
  *
  * A click puts the colour on <html data-color>, so the whole page follows at
@@ -12,7 +12,7 @@
  * favicon and the share images are made when the site builds and stay in the
  * colour of the settings. The privacy page says what's kept.
  */
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { colorHex } from '@/config/colors.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 
@@ -20,7 +20,7 @@ const t = useTranslations(getLocale(Astro));
 const colors = Object.keys(colorHex) as (keyof typeof colorHex)[];
 ---
 
-<div class="rk-colors" role="group" aria-label={t('footer.colour')} data-color-switch data-default={aurora.color}>
+<div class="rk-colors" role="group" aria-label={t('footer.colour')} data-color-switch data-default={settings.color}>
   <span class="rk-colors__label" aria-hidden="true">{t('footer.colour')}</span>
   {
     colors.map((c) => (
@@ -29,7 +29,7 @@ const colors = Object.keys(colorHex) as (keyof typeof colorHex)[];
         class="rk-colors__dot"
         data-color-option={c}
         data-theme-color={colorHex[c][600]}
-        aria-pressed={c === aurora.color ? 'true' : 'false'}
+        aria-pressed={c === settings.color ? 'true' : 'false'}
         aria-label={t(`footer.colours.${c}` as never)}
       />
     ))

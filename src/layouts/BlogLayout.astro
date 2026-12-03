@@ -13,7 +13,7 @@ import ClosingCta from '@/components/fx/ClosingCta.astro';
 import ReadingProgress from '@/components/site/ReadingProgress.astro';
 import Motion from '@/components/fx/Motion.astro';
 import Comments from '@/components/site/Comments.astro';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import { getPostTagUrl } from '@/lib/blog';
 import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
 import ShareBar from '@/components/blog/ShareBar.astro';
@@ -116,11 +116,11 @@ const postSchema = createBlogPostSchema({
 
   <LightField />
   <Spotlight />
-  {aurora.motion && <Motion />}
+  {settings.motion && <Motion />}
 
-  {aurora.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
+  {settings.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
 
-  {/* As Astro Aurora's post: the breadcrumbs and the cover, then the
+  {/* The post's head: the breadcrumbs and the cover, then the
       category, date and reading time, the title, the description and the
       author, left-aligned, on the page's own background. */}
   {/* Dark mode: the post sits on a reading veil, the darkest layer over the
@@ -179,8 +179,8 @@ const postSchema = createBlogPostSchema({
     </div>
   </article>
   {/* New posts by email: the newsletter, under each post only
-      (aurora.config.mjs → newsletter). */}
-  {aurora.newsletter && (
+      (theme.config.mjs → newsletter). */}
+  {settings.newsletter && (
     <div class="mt-16">
       <NewsletterSignup />
     </div>

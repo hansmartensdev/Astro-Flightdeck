@@ -10,7 +10,7 @@
  * (localStorage); give each new announcement a new id. Without it there's no
  * button, the bar always shows and nothing is kept in the browser.
  *
- * Set in aurora.config.mjs → announcement; the text is `announcement` in the
+ * Set in theme.config.mjs → announcement; the text is `announcement` in the
  * translations. Rendered by SiteHeader, which keeps the fixed header below it.
  */
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -174,7 +174,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
 </style>
 
 <script>
-  const key = (id: string) => `aurora-announcement:${id}`;
+  const key = (id: string) => `announcement:${id}`;
 
   function initAnnounce() {
     document.querySelectorAll<HTMLElement>('[data-announce]').forEach((bar) => {

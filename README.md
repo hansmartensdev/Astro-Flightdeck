@@ -2,7 +2,7 @@
 
 # Astro Flightdeck
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, a blog, About, Contact and a privacy page. It comes in one of three colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in one of three colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
 **Demo:** [astroflightdeck.dev](https://astroflightdeck.dev). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
@@ -18,11 +18,11 @@ Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/As
 - **Three colours:** Blue, the default, is Tailwind CSS's blue scale. Violet and Emerald are the others. One setting colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.
 - **Light and dark mode,** the same layout in both, with a button in the header. The hero stays dark in the site's colour in both.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
-- **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls. The menu is Features, Pricing, Docs and Blog, with a "Start free" button.
+- **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
 - **Docs** at `/docs/`: one Markdown file per page, in groups.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
-- **Projects,** off in the demo: `projects: true` adds a page per project with a gallery of pictures and videos.
-- **Search** with Pagefind, with filters for posts, projects and pages.
+- **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
+- **Search** with Pagefind, with filters for posts, customer stories and pages.
 - **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per address.
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
@@ -46,7 +46,7 @@ The site runs at http://localhost:4321. Set `SITE_URL` in `.env` and on your hos
 ## Make it yours
 
 1. **Your product's name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The name is the logo and the favicon's letter. The GitHub link in `socialLinks` is the GitHub icon in the header.
-2. **Your colour:** `color` in `src/config/aurora.config.mjs`.
+2. **Your colour:** `color` in `src/config/theme.config.mjs`.
 3. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `home` for the homepage, `plans` for the plans and prices, `pricingPage`, `about`, `contact` and so on.
 4. **Your posts:** replace the demo's files in `src/content/blog/en/`.
 5. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
@@ -55,14 +55,14 @@ The demo post "Make Astro Flightdeck yours" goes through the same steps.
 
 ## Settings
 
-The theme's switches are in `src/config/aurora.config.mjs`. Each one is explained in the file.
+The theme's switches are in `src/config/theme.config.mjs`. Each one is explained in the file.
 
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'blue'`, `'violet'` or `'emerald'` |
 | `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
-| `projects` | `true` adds the projects pages and their menu item; the demo has them off |
+| `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup under each blog post |
@@ -82,6 +82,8 @@ The rest is where Velocity puts it:
 ## Content
 
 **Posts** are `.md` or `.mdx` files in `src/content/blog/<language>/`; the file name is the address. Besides Velocity's fields (`title`, `description`, `publishedAt`, `author`, `tags`, `image`, `featured`, `draft`), a post takes `category`, `cover` (the word on the drawn cover), `icon` (a [Lucide](https://lucide.dev/icons) name or a brand mark such as `brand-astro`) and `comments: false`.
+
+**Customer stories** are Markdown files in `src/content/projects/<language>/`, with a `category` (`agency`, `shop` or `software`), the customer's name, the year and what they use.
 
 **Docs** are Markdown files in `src/content/docs/`, with a `group` and an `order`.
 
@@ -103,7 +105,7 @@ Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each s
 
 ## Languages
 
-A site has one language, `language` in `aurora.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
+A site has one language, `language` in `theme.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
 
 For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
 
@@ -130,6 +132,6 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Credits and licence
 
-Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket) and [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), his other themes, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), his theme for freelancers, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
 
 MIT licence, see [LICENSE](LICENSE).

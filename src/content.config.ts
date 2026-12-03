@@ -6,7 +6,7 @@ import * as site from './config/collections';
 
 // Astro Rocket: any of the theme's four languages, not only the enabled one,
 // so content in another language's folder doesn't break the build when
-// aurora.config.mjs → language changes. Each language shows its own folder.
+// theme.config.mjs → language changes. Each language shows its own folder.
 const locale = z.enum(['en', 'es', 'fr', 'nl']).default(defaultLocale);
 
 // src/config/collections.ts is the project's own file, which upgrades leave alone.

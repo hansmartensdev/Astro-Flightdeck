@@ -8,8 +8,8 @@ import { z } from 'astro/zod';
 import { defaultLocale } from '../i18n/locales.mjs';
 
 /**
- * Projects for the portfolio (aurora.config.mjs → projects). One file per
- * project in src/content/projects/<locale>/; the file name is the URL slug.
+ * The customer stories (theme.config.mjs → projects), at /customers/. One
+ * file per story in src/content/projects/<locale>/; the file name is the URL slug.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
@@ -19,7 +19,7 @@ const projects = defineCollection({
       /** One sentence for the card, the page and the meta description. */
       description: z.string().max(200),
       /** The filter it falls under on the overview. */
-      category: z.enum(['website', 'product', 'open-source']),
+      category: z.enum(['agency', 'shop', 'software']),
       year: z.number().int(),
       /** The colour of the cover the theme draws when there's no `cover`. */
       tone: z.enum(['violet', 'magenta', 'emerald']).default('violet'),
@@ -48,11 +48,11 @@ const projects = defineCollection({
       /** Optional: the icon above the title on the cover the theme draws, a
        *  Lucide name (lucide.dev/icons) or a brand mark such as brand-astro. */
       icon: z.string().optional(),
-      /** Optional: the client or owner, shown in the facts. */
+      /** Optional: the customer, shown in the facts. */
       client: z.string().optional(),
-      /** What was done, shown in the project's facts. */
+      /** What the customer uses, shown in the facts. */
       services: z.array(z.string()).default([]),
-      /** Topics; each has its own page, /projects/tag/<tag>/. */
+      /** Topics; each has its own page, /customers/tag/<tag>/. */
       tags: z.array(z.string()).default([]),
       /** Optional: the live site and the code. */
       url: z.url().optional(),
@@ -70,7 +70,7 @@ const projects = defineCollection({
 });
 
 /**
- * The theme's docs (aurora.config.mjs → docs): one file per page in
+ * The theme's docs (theme.config.mjs → docs): one file per page in
  * src/content/docs/, in English; the file name is the address under /docs/,
  * and `index` is /docs/ itself. The sidebar lists them by `group`, then
  * `order`.
@@ -102,6 +102,6 @@ export const blogFields = () => ({
   /** The icon above that word: a Lucide name (lucide.dev/icons) or a brand
    *  mark such as brand-astro. Without it the category's icon is used. */
   icon: z.string().optional(),
-  /** false hides the comments on this post (aurora.config.mjs → comments). */
+  /** false hides the comments on this post (theme.config.mjs → comments). */
   comments: z.boolean().optional(),
 });

@@ -11,16 +11,16 @@
  * `npm create velocity-astro@latest -- --i18n` sets up es and fr for you.
  */
 
-import { aurora } from '../config/aurora.config.mjs';
+import { settings } from '../config/theme.config.mjs';
 
 /**
  * Astro Rocket: one language per site, set by `language` in
- * src/config/aurora.config.mjs. To run several languages at once, replace
+ * src/config/theme.config.mjs. To run several languages at once, replace
  * these two lines with a list such as ['en', 'nl'] and a default.
  */
 
 /** @type {'en' | 'es' | 'fr' | 'nl'} */
-export const defaultLocale = aurora.language;
+export const defaultLocale = settings.language;
 
 /** @type {readonly ('en' | 'es' | 'fr' | 'nl')[]} */
-export const locales = /** @type {const} */ ([aurora.language]);
+export const locales = /** @type {const} */ ([settings.language]);

@@ -8,7 +8,7 @@
  * against yours before you publish it.
  */
 import siteConfig from '@/config/site.config';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 
 interface Props {
   /** The host's name: Vercel, Netlify or Cloudflare. */
@@ -17,10 +17,10 @@ interface Props {
 
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
-const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+const comments = settings.comments.enabled ? settings.comments.provider : undefined;
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
-const barClosable = aurora.announcement.show && aurora.announcement.closable !== false;
+const barClosable = settings.announcement.show && settings.announcement.closable !== false;
 ---
 
 <p>
@@ -47,7 +47,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
 </p>
 <p>Base legal: mi interés legítimo en responder a los mensajes que me envían.</p>
 
-{aurora.newsletter && (
+{settings.newsletter && (
   <>
     <h2>El boletín</h2>
     <p>
@@ -113,7 +113,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   en el mismo modo. La elección se queda en tu dispositivo y no se me envía ni a mí ni a nadie.
   Puedes borrarla eliminando los datos de este sitio web en tu navegador.
 </p>
-{aurora.colorSwitch && (
+{settings.colorSwitch && (
   <p>
     Si eliges un color con los puntos al pie de la página, tu navegador lo recuerda de la misma manera, para que la siguiente página se abra en ese color.
   </p>
@@ -138,7 +138,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   </li>
   <li>
     <strong>Resend</strong>: entrega de los mensajes del formulario de contacto
-    {aurora.newsletter ? ', y la lista y el envío del boletín' : ''}
+    {settings.newsletter ? ', y la lista y el envío del boletín' : ''}
   </li>
   {comments === 'giscus' && (
     <li>
@@ -159,7 +159,7 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   para responderte.
 </p>
 
-{aurora.newsletter && (
+{settings.newsletter && (
   <p>
     Guardo tu dirección de correo para el boletín hasta que te des de baja o me pidas que la borre.
   </p>

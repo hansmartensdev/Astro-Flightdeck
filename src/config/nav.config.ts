@@ -10,7 +10,7 @@
  * Astro still routes from the filesystem. This file only controls links and menus.
  */
 
-import { aurora } from './aurora.config.mjs';
+import { settings } from './theme.config.mjs';
 
 export interface RouteDefinition {
   /** URL path for the default locale, without slashes ('' = home). */
@@ -25,18 +25,19 @@ export interface RouteDefinition {
 }
 
 /**
- * A site has one language (aurora.config.mjs → language), and its pages are
+ * A site has one language (theme.config.mjs → language), and its pages are
  * built at `path`. So the site's own language takes no slug: its addresses
  * are /services/, /about/… whatever the language. The slugs apply when you list
  * more languages in src/i18n/locales.mjs.
  */
 const slugs = (bySlug: Record<string, string>) =>
-  Object.fromEntries(Object.entries(bySlug).filter(([language]) => language !== aurora.language));
+  Object.fromEntries(Object.entries(bySlug).filter(([language]) => language !== settings.language));
 
 export const routes = {
   home: { path: '' },
-  // The portfolio, when aurora.config.mjs → projects is on.
-  ...(aurora.projects ? { projects: { path: 'projects' } } : {}),
+  // The customer stories, when theme.config.mjs → projects is on. The route
+  // is still called `projects`; its address is /customers/.
+  ...(settings.projects ? { projects: { path: 'customers', slugs: slugs({ es: 'clientes', fr: 'clients', nl: 'klanten' }) } } : {}),
   // Astro Flightdeck: the Pricing page (views/PricingView.astro).
   pricing: { path: 'pricing', slugs: slugs({ es: 'precios', fr: 'tarifs', nl: 'prijzen' }) },
   blog: { path: 'blog' },
@@ -45,11 +46,11 @@ export const routes = {
   // What the site does with personal data (views/PrivacyView.astro).
   privacy: { path: 'privacy', slugs: slugs({ es: 'privacidad', fr: 'confidentialite', nl: 'privacy' }) },
   search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
-  // The docs and the components page, when aurora.config.mjs → docs and
-  // showcase are on. English only, and not in the header's menu: the footer
-  // and the announcement bar link to them.
-  ...(aurora.docs ? { docs: { path: 'docs', localized: false } } : {}),
-  ...(aurora.showcase ? { components: { path: 'components', localized: false } } : {}),
+  // The docs and the components page, when theme.config.mjs → docs and
+  // showcase are on. English only. The docs are in the header's menu, the
+  // footer and the announcement bar; the components page in the footer.
+  ...(settings.docs ? { docs: { path: 'docs', localized: false } } : {}),
+  ...(settings.showcase ? { components: { path: 'components', localized: false } } : {}),
 } satisfies Record<string, RouteDefinition>;
 
 export type RouteId = keyof typeof routes;
@@ -71,8 +72,8 @@ export const navItems: NavItem[] = [
   // The homepage's features, by their anchor.
   { label: 'nav.features', href: '/#features', order: 1, icon: 'sparkles' },
   { label: 'nav.pricing', route: 'pricing', order: 1.5, icon: 'tag' },
-  ...(aurora.docs ? [{ label: 'nav.docs', route: 'docs' as const, order: 2, icon: 'book-open' }] : []),
-  ...(aurora.projects ? [{ label: 'nav.projects', route: 'projects' as const, order: 2.2, icon: 'layers' }] : []),
+  ...(settings.docs ? [{ label: 'nav.docs', route: 'docs' as const, order: 2, icon: 'book-open' }] : []),
+  ...(settings.projects ? [{ label: 'nav.projects', route: 'projects' as const, order: 2.2, icon: 'layers' }] : []),
   { label: 'nav.blog', route: 'blog', order: 2.5, icon: 'pen-line' },
 ];
 // About and Contact are in the footer, and the phone menu adds Home.
@@ -108,8 +109,8 @@ export const headerConfig: {
       target: '_blank',
     },
   ],
-  // Home first. The phone menu (site/MobileMenu.astro) adds its own Home.
-  // Features, a section of the SaaS homepage, is in the footer.
+  // No Home in the header: the logo leads home. The phone menu
+  // (site/MobileMenu.astro) adds its own Home, About and Contact.
   extraNav: [],
 };
 

@@ -8,7 +8,7 @@ import { Font } from 'astro:assets';
 import { createWebsiteSchema, createOrganizationSchema } from '@/lib/schema';
 import type { WebSite, Organization, WithContext } from 'schema-dts';
 import siteConfig from '@/config/site.config';
-import { aurora } from '@/config/aurora.config.mjs';
+import { settings } from '@/config/theme.config.mjs';
 import InlineScript from '@/components/seo/InlineScript.astro';
 import themeScript from './theme-script.js?raw';
 import speculationRules from './speculation-rules.json?raw';
@@ -72,7 +72,7 @@ const prerenderLinks = (siteConfig as { speculation?: string }).speculation === 
 ---
 
 <!doctype html>
-<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme} data-color={aurora.color} data-color-switch={aurora.colorSwitch ? '' : undefined}>
+<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme} data-color={settings.color} data-color-switch={settings.colorSwitch ? '' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -1,11 +1,11 @@
 ---
 /**
- * The Contact page: Rocket 2.7's page in the homepage's design. Rendered by
+ * The Contact page: questions about the product, its plans or a trial. Rendered by
  * src/pages/contact.astro and src/pages/[lang]/[...contact].astro.
  *
  * Top to bottom: the hero, then the form in a card beside the other
  * channels: the email address, the social links (both from site.config.ts)
- * and where the person is based (portfolio.about.basedIn). No closing band:
+ * and when an answer comes (contact.other.hours). No closing band:
  * the visitor is already where it would send them.
  *
  * The form sends through the `contact` Astro Action (src/actions/index.ts):
@@ -109,9 +109,9 @@ const ways = [
           <Card variant="elevated" padding="sm" class="rk-glass" data-spot>
             <span class="flex items-center gap-4">
               <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
-                <Icon name="map-pin" size="md" />
+                <Icon name="clock" size="md" />
               </span>
-              <span class="font-semibold text-foreground">{t('portfolio.about.basedIn')}</span>
+              <span class="font-semibold text-foreground">{t('contact.other.hours')}</span>
             </span>
           </Card>
         </li>

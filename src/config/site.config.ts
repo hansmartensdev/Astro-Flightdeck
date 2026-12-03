@@ -1,5 +1,5 @@
 import { SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from 'astro:env/server';
-import { aurora } from './aurora.config.mjs';
+import { settings } from './theme.config.mjs';
 import { colorHex } from './colors.mjs';
 
 export interface SiteConfig {
@@ -105,8 +105,8 @@ const siteConfig: SiteConfig = {
       svg: '/favicon.svg',
     },
     colors: {
-      // The site's colour (aurora.config.mjs → color), for the browser and the share images.
-      themeColor: colorHex[aurora.color][600],
+      // The site's colour (theme.config.mjs → color), for the browser and the share images.
+      themeColor: colorHex[settings.color][600],
       backgroundColor: '#ffffff',
     },
   },

@@ -10,7 +10,7 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Flightdeck has three colours: blue, Tailwind CSS's blue scale; violet, from Astro Aurora; and emerald, a deep green. Blue is the default. You choose one in `src/config/aurora.config.mjs`:
+Astro Flightdeck has three colours: blue, Tailwind CSS's blue scale; violet; and emerald, a deep green. Blue is the default. You choose one in `src/config/theme.config.mjs`:
 
 ```js
 color: 'blue',
