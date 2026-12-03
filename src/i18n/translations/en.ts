@@ -145,6 +145,8 @@ const en = {
     },
     mock: {
       label: 'The Flightdeck dashboard',
+      /** The demo customer whose dashboard the mock shows. */
+      site: 'Northwind',
       sub: '4 sites · checked every 30 seconds from 12 regions',
       d30: '30 days',
       d7: '7 days',

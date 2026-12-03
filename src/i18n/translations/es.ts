@@ -117,6 +117,7 @@ const es: SiteStrings = {
     },
     mock: {
       label: 'El panel de Flightdeck',
+      site: 'Northwind',
       sub: '4 sitios · revisados cada 30 segundos desde 12 regiones',
       d30: '30 días',
       d7: '7 días',
