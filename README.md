@@ -6,8 +6,6 @@ A free Astro theme: a ready-made website for a software product (SaaS). It has a
 
 **Demo:** [astro-flightdeck.vercel.app](https://astro-flightdeck.vercel.app). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
-<p align="center"><img src=".github/screenshot-pricing.webp" alt="The pricing page: three plans, the middle one marked, with a Monthly and Yearly switch above them." width="49%"> <img src=".github/screenshot-features.webp" alt="The features: cards with an uptime strip, Web Vitals rings, an alert, top pages, a status page and a monthly report." width="49%"></p>
-
 ## What's in it
 
 - **A homepage for a product:** a hero with a dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
