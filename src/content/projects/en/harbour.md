@@ -18,7 +18,7 @@ Harbour builds online shops for local businesses. When a payment provider or a h
 
 ## What changed
 
-Every client got a status page on its own domain, such as `status.yourshop.com`, with the website, the checkout and the API on it. When something breaks, the page says so within a minute, with the time it started. When it's fixed, the page says that too.
+Every client got a status page on its own domain, such as `status.example.com`, with the website, the checkout and the API on it. When something breaks, the page says so within a minute, with the time it started. When it's fixed, the page says that too.
 
 Harbour's own team hears first, in Slack, with the error and the region it came from.
 

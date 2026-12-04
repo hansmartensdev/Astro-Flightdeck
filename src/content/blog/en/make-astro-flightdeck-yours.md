@@ -2,7 +2,7 @@
 title: "Make Astro Flightdeck yours"
 description: "Your product's name, your text and your logo: the files that turn the demo into your website."
 publishedAt: 2026-11-26
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "make it yours"
 icon: "user-pen"

@@ -212,17 +212,17 @@ const en = {
       ],
       items: [
         {
-          title: 'api.northwind.io is down',
+          title: 'api.example.com is down',
           detail: '502 Bad Gateway · Frankfurt, London, Virginia',
           time: '09:41',
         },
         {
-          title: 'shop.northwind.io is slow',
+          title: 'shop.example.com is slow',
           detail: 'LCP 3.8 s on /checkout · was 1.9 s',
           time: '09:12',
         },
         {
-          title: 'api.northwind.io is up again',
+          title: 'api.example.com is up again',
           detail: 'Down for 4 minutes',
           time: '09:45',
         },
@@ -333,9 +333,9 @@ const en = {
     statusAll: 'All systems up',
     parts: ['Website', 'API', 'Checkout'],
     /** The alert in the "Alerts" card. */
-    alertDown: 'api.northwind.io is down',
+    alertDown: 'api.example.com is down',
     alertDetail: 'Timeout after 10 s, seen from Frankfurt and Ashburn',
-    alertUp: 'api.northwind.io is up again after 4 min',
+    alertUp: 'api.example.com is up again after 4 min',
     alertNow: 'now',
     /** The report in the "Monthly reports" card. */
     reportTitle: 'Northwind, November',
@@ -503,9 +503,9 @@ const en = {
       status: 'All checks passing',
       period: 'Last 30 days',
       sites: [
-        { name: 'northwind.io', uptime: '100%' },
-        { name: 'api.northwind.io', uptime: '99.98%' },
-        { name: 'shop.northwind.io', uptime: '99.99%' },
+        { name: 'example.com', uptime: '100%' },
+        { name: 'api.example.com', uptime: '99.98%' },
+        { name: 'shop.example.com', uptime: '99.99%' },
       ],
     },
   },

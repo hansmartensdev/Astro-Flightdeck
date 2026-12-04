@@ -2,7 +2,7 @@
 title: "Choose your colour"
 description: "Astro Flightdeck comes in blue and violet. One setting colours the whole site."
 publishedAt: 2026-11-25
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "your colour"
 icon: "palette"

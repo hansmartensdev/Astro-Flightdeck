@@ -2,7 +2,7 @@
 title: "Writing posts and adding projects"
 description: "Where posts and projects live in Astro Flightdeck, and the fields that control their pages, cards and covers."
 publishedAt: 2026-11-24
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "posts & projects"
 icon: "pen-line"
