@@ -10,9 +10,6 @@ Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/As
 
 <p align="center"><img src=".github/screenshot-pricing.webp" alt="The pricing page: three plans, the middle one marked, with a Monthly and Yearly switch above them." width="49%"> <img src=".github/screenshot-features.webp" alt="The features: cards with an uptime strip, Web Vitals rings, an alert, top pages, a status page and a monthly report." width="49%"></p>
 
-<p align="center"><img src=".github/colour-blue.webp" alt="The Astro Flightdeck demo's homepage in blue, the default, in dark mode, on a MacBook and an iPhone." width="49%"> <img src=".github/colour-violet.webp" alt="The same homepage in violet." width="49%"></p>
-<p align="center"><sub>Blue and violet: the colour is one setting in <code>src/config/theme.config.mjs</code>.</sub></p>
-
 ## What's in it
 
 - **A homepage for a product:** a hero with a dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
