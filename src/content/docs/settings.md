@@ -10,8 +10,8 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one has a commen
 | Setting | What it does |
 |---------|--------------|
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
-| `color` | `'blue'` (the default), `'violet'` or `'emerald'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
-| `colorSwitch` | `true` shows three dots in the footer for visitors to choose blue, violet or emerald; `false` keeps the one colour. The demo has it on. |
+| `color` | `'blue'` (the default) or `'violet'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
+| `colorSwitch` | `true` shows two dots in the footer for visitors to choose blue or violet; `false` keeps the one colour. The demo has it on. |
 | `projects` | `false` removes the customer stories at `/customers/` and their links in the menus and the footer. See [Customer stories](/docs/projects/). |
 | `docs` | `false` removes these docs and the links to them in the header's menu and the footer, and the homepage's closing band links to the blog instead. The announcement bar's link to `/docs/` stays until you take it out of `announcement.items`. The docs are for the theme's demo; turn them off on your own site, or write your product's own docs in their place. |
 | `docsGroups` | The docs' groups, in the order the sidebar shows them. Each page in `src/content/docs/` names its group in `group`; a page with a group that isn't in the list stops the build. |

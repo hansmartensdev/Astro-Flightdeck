@@ -62,7 +62,7 @@ const en = {
   footer: {
     /** The colour switch (site/ColorSwitch.astro). */
     colour: 'Colour',
-    colours: { blue: 'Blue', violet: 'Violet', emerald: 'Emerald' },
+    colours: { blue: 'Blue', violet: 'Violet' },
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Flightdeck by Hans Martens".
      *  It links to the theme and to its maker; MIT lets you remove it. */
