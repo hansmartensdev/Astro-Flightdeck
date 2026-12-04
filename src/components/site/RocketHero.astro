@@ -206,18 +206,16 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     --color-border-strong: rgb(255 255 255 / 0.5);
   }
   /* The hero's one light colour, a soft silver with a trace of the site's
-     colour (94% at the top): the heading is it, and the light button, the
-     header's button and the announcement bar's tag are it too, with a soft
-     gradient to 88%, a thin edge and dark text (13.6:1 at the darker end);
-     a step lighter on hover. */
+     colour (94%): the heading is it, and the light button, the header's
+     button and the announcement bar's tag are it too, flat, with a thin
+     edge and dark text; a step lighter on hover. */
   .rk-hero :global(.bg-primary) {
     background-color: oklch(94% 0.012 var(--rk-hue)) !important;
-    background-image: linear-gradient(oklch(94% 0.012 var(--rk-hue)), oklch(88% 0.016 var(--rk-hue))) !important;
     border-color: oklch(82% 0.018 var(--rk-hue)) !important;
     color: oklch(16% 0.03 var(--rk-hue)) !important;
   }
   .rk-hero :global(.bg-primary:hover) {
-    background-image: linear-gradient(oklch(96.5% 0.01 var(--rk-hue)), oklch(91% 0.014 var(--rk-hue))) !important;
+    background-color: oklch(96.5% 0.01 var(--rk-hue)) !important;
   }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket
@@ -462,8 +460,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   /* highlight: the lines before the last in a softer grey, and the last on
      a block of the hero's silver (the light colour of its buttons), its words
-     in the brand's 700. The grey keeps at least 4.5:1 against the hero behind
-     it, and the 700 at least 4.7:1 against the block's darker foot, in blue
+     in the brand's 700 (violet's 600). The grey keeps at least 4.5:1 against the hero behind
+     it, and the words keep at least 4.5:1 against the flat block, in blue
      and violet. */
   .rk-hero__line--soft {
     color: color-mix(in oklch, var(--color-foreground) 78%, transparent);
@@ -477,10 +475,16 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     display: inline;
     padding: 0 0.12em 0 0.1em;
     border-radius: 0.1em;
-    background: linear-gradient(to bottom, transparent 14%, oklch(94% 0.012 var(--rk-hue)) 14%, oklch(88% 0.016 var(--rk-hue)) 94%, transparent 94%);
+    background: linear-gradient(to bottom, transparent 14%, oklch(94% 0.012 var(--rk-hue)) 14%, oklch(94% 0.012 var(--rk-hue)) 94%, transparent 94%);
     color: var(--brand-700);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+  /* Violet's 700 is darker and duller than blue's and reads almost black on
+     the block, so violet's words take its 600, as bright as blue's 700
+     (5.6:1 against 5.7:1). */
+  :global([data-color="violet"]) .rk-hero__line--mark .rk-hero__words {
+    color: var(--brand-600);
   }
   /* The block covers the whole last word, its full stop included. */
   .rk-hero__line--mark .rk-word:last-child {
