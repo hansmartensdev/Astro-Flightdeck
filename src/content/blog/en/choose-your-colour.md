@@ -1,6 +1,6 @@
 ---
 title: "Choose your colour"
-description: "Astro Flightdeck comes in blue, violet and emerald. One setting colours the whole site."
+description: "Astro Flightdeck comes in blue and violet. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Hans Martens"
 category: product
@@ -10,7 +10,7 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Flightdeck has three colours: blue, Tailwind CSS's blue scale; violet; and emerald, a deep green. Blue is the default. You choose one in `src/config/theme.config.mjs`:
+Astro Flightdeck has two colours: blue, Tailwind CSS's blue scale, and violet. Blue is the default. You choose one in `src/config/theme.config.mjs`:
 
 ```js
 color: 'blue',
