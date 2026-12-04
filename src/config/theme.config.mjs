@@ -32,9 +32,9 @@ export const settings = {
   /**
    * The colour switch in the footer: three dots, blue, violet and emerald, for a visitor
    * to choose from. The browser keeps the choice, and the privacy page says
-   * so. `false`, as in the demo, keeps the one colour above.
+   * so. The demo shows it (`true`); `false` keeps the one colour above.
    */
-  colorSwitch: false,
+  colorSwitch: true,
 
   /**
    * The customer stories: a /customers overview and a page per story, from

@@ -65,7 +65,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'blue'`, `'violet'` or `'emerald'` |
-| `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
+| `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` keeps one; the demo shows it |
 | `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |
 | `motion` | `false` turns the animations off |
