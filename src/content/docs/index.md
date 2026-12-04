@@ -9,7 +9,7 @@ Astro Flightdeck is a free theme for Astro 7: a ready-made website for a softwar
 
 The demo's product, Flightdeck, is made up: it watches websites for uptime, speed and visitors. Its companies, people, quotes, prices and figures are examples.
 
-Astro Flightdeck is built on Astro Rocket, Hans Martens's theme for freelancers, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. From Velocity it has 70 components, a strict Content Security Policy, light and dark mode, search with Pagefind, forms with Astro Actions, share images made at build time, structured data and a sitemap.
+Astro Flightdeck is built on Astro Rocket, a theme for freelancers, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. From Velocity it has 70 components, a strict Content Security Policy, light and dark mode, search with Pagefind, forms with Astro Actions, share images made at build time, structured data and a sitemap.
 
 ## What you need
 
