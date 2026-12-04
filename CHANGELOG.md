@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The demo shows the colour switch:** three dots in the footer, blue, violet and emerald, so a visitor can see the theme in each colour. The browser keeps the choice for the next page, and the privacy page says so. `colorSwitch: false` in `src/config/theme.config.mjs` takes the dots away and keeps the one colour in `color`.
 - **No jump arriving on a post or a customer story in Safari:** moving from another page, the old page used to fade out over the new page's picture and title while they rose, and the story cards' covers stayed on top of the picture for a moment; Safari showed it as a jump. Arriving on a post or a story, the old page now goes at once and the page's own rise plays on its own, as on a first visit.
 - **The homepage's heading is highlighted**, after deployvelocity.com: the last line, "up, fast and found", on a block of the hero's silver with its words in the brand's 700, and the line before it a softer grey. The heading's lines are balanced, so no word stands alone on a phone.
 - **On an upright phone the header has no search icon**, so it has room to breathe: the phone menu opens with its search field instead. Held sideways, and on larger screens, the icon stays.
