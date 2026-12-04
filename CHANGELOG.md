@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A card moves as one, also on the first screen:** a list inside a card, such as a plan's features, no longer rises in line by line when the card is already on the screen as the page opens (the Starter plan on the Pricing page, on a phone). Each card rises in as one block, one after another.
 - **One flat silver for buttons on every dark ground:** the hero's button, the header's, the announcement bar's tag, the closing band's button and every primary button in dark mode are now the same flat soft silver, with a thin edge and dark text (16.3:1), a step lighter on hover. The soft gradient is gone, and the closing band's button is no longer white. The outline buttons beside them have their text and icon in the same silver instead of white.
 - **The highlight on a flat block:** the homepage heading's last line sits on the same flat silver, without the gradient. In violet its words are the 600 instead of the 700, which read almost black on the block; they're now as bright as blue's (5.6:1).
 - **The demo shows the colour switch:** two dots in the footer, blue and violet, so a visitor can see the theme in each colour. The browser keeps the choice for the next page, and the privacy page says so. `colorSwitch: false` in `src/config/theme.config.mjs` takes the dots away and keeps the one colour in `color`.
